@@ -1,14 +1,15 @@
+
 <!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta property="og:title" content="YUNMU · 2026 年度经营复盘">
-<meta property="og:description" content="一份可以被追问、也可以被验证的年度答卷。">
-<title>云姆 2026 年度经营复盘｜YUNMU Year in Review</title>
+<meta property="og:title" content="YUNMU · 2026 真空任务年报 | VACUUM → ORBIT">
+<meta property="og:description" content="一份从真空走向轨道的 2026 航行日志。">
+<title>YUNMU 2026 真空任务年报｜VACUUM → ORBIT</title>
 <style>
 /* ============ tokens ============ */
 :root{
@@ -780,16 +781,118 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px
   .hero{background:#0d1218!important}
   details{display:block}
 }
+
+/* ================= VACUUM × ORBIT / 2026 SPACE THEME ================= */
+:root{
+  --paper:#040912; --paper-2:#07111f; --card:#0b1626;
+  --ink:#edf4ff; --ink-2:#bccbdd; --muted:#8b9eb5; --faint:#5f738b;
+  --line:rgba(153,190,230,.17); --line-2:rgba(153,190,230,.085);
+  --blue:#6aa9ff; --blue-2:#b6d2ff; --blue-pale:#0e233a;
+  --orange:#ff7b45; --orange-pale:#341b13;
+  --green:#2ed3ad; --green-pale:#0b2e2b;
+  --yellow:#eab35c;
+  --dark:#040810; --dark-2:#081321;
+  --cream:#f4efe3; --cream-2:#c4cedc;
+}
+html{color-scheme:dark}
+body{
+  background:
+    radial-gradient(1100px 700px at 82% -10%,rgba(29,78,180,.30),transparent 62%),
+    radial-gradient(850px 650px at 2% 40%,rgba(12,130,160,.11),transparent 66%),
+    radial-gradient(1100px 700px at 55% 112%,rgba(8,54,100,.40),transparent 72%),
+    linear-gradient(180deg,#040912 0%,#06101c 52%,#040912 100%);
+  color:var(--ink);
+}
+#starfield{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:.92}
+.shell{position:relative;z-index:1}
+.pagefoot{position:relative;z-index:1}
+.progress{background:linear-gradient(90deg,#6aa9ff,#b6d2ff 48%,#ff7b45);box-shadow:0 0 18px rgba(106,169,255,.55)}
+::selection{background:#3479ff;color:#fff}
+.skip{background:var(--card);color:var(--ink)}
+.rail{background:linear-gradient(180deg,rgba(4,10,19,.95),rgba(4,10,19,.82));border-right-color:var(--line);box-shadow:16px 0 50px rgba(0,0,0,.25)}
+.rail nav a.active{background:linear-gradient(90deg,rgba(106,169,255,.14),transparent);border-radius:0 9px 9px 0}
+.brand-box{background:linear-gradient(145deg,#173d76,#081a33);color:#eef6ff;border:1px solid rgba(122,177,255,.4);box-shadow:0 0 24px rgba(42,110,255,.28)}
+.mobilebar{background:rgba(4,10,19,.92);border-bottom-color:var(--line)}
+.hero{background:linear-gradient(140deg,rgba(4,10,19,.94),rgba(6,16,31,.86));border:1px solid rgba(112,165,255,.16);border-top:0;box-shadow:0 34px 100px rgba(0,0,0,.52)}
+.hero .year{filter:drop-shadow(0 14px 38px rgba(28,94,210,.32))}
+.hero-mission{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:8.5px;letter-spacing:.15em;text-transform:uppercase;color:#8fc3ff;margin-top:15px}
+.hero-mission::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 12px var(--orange)}
+.btn-primary{background:linear-gradient(135deg,#1c5ee6,#347fff);color:#fff;box-shadow:0 10px 30px rgba(39,110,255,.35)}
+.mini-map a:hover{background:var(--blue);color:#03111f;border-color:transparent}
+.kpi-tile{border:1px solid var(--line);box-shadow:0 14px 36px rgba(0,0,0,.16)}
+.kpi-tile.blue{background:linear-gradient(155deg,#0c2037,#0a1628 100%);border-color:rgba(106,169,255,.34)}
+.kpi-tile.orange{background:linear-gradient(155deg,#241812,#180f0b 100%);border-color:rgba(255,123,69,.32)}
+.kpi-tile.orange .k-value{color:#ff9d73}
+.kpi-tile.dark{background:linear-gradient(160deg,#0a1b30,#050c16 100%);border-color:rgba(106,169,255,.30)}
+.pill{background:rgba(255,255,255,.075);color:var(--ink-2);border:1px solid rgba(255,255,255,.06)}
+.pill.orange{background:var(--orange-pale);color:#ffb38f}
+.pill.blue{background:var(--blue-pale);color:var(--blue)}
+.pill.green{background:var(--green-pale);color:var(--green)}
+.toggle-group{background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.toggle-group button.active{background:var(--blue);color:#03111f;box-shadow:0 0 20px rgba(106,169,255,.35)}
+.conc-track,.dbar-track,.src-bar-track{background:rgba(255,255,255,.09)}
+.conc-fill{background:#7298dc}
+.spark i{background:#2f527d}
+.ent-meta .m-box{background:rgba(255,255,255,.035)}
+.cat-valve{background:#2e1b13;color:#ffb28d;border:1px solid #5e3524}
+.cat-bellows{background:#10233d;color:#8dc0ff;border:1px solid #234f86}
+.cat-custom{background:#0a2b28;color:#5fe3c4;border:1px solid #1a5c51}
+.cat-clamp{background:#201b39;color:#bba8ff;border:1px solid #423773}
+.cat-other{background:#1c1d20;color:#aeb8c3;border:1px solid #373e48}
+table.data tr.test td{background:rgba(255,255,255,.025)}
+.callout{background:var(--orange-pale);border-color:rgba(255,123,69,.25);color:#ffc7ae}
+.callout b{color:#ffe1d1}
+.bridge-card,.verdict-band,.token-line,.growth-quote{background:linear-gradient(145deg,#0a1c31,#06101d);color:var(--cream);border-color:rgba(123,168,235,.18)}
+.verdict-band{border:1px solid rgba(123,168,235,.15)}
+.src-box,.src-box[style]{background:rgba(7,19,34,.60);border-color:var(--line)}
+.src-box[style]{background:linear-gradient(145deg,#0a1c31,#07131f)!important;border-color:rgba(123,168,235,.18)!important}
+.source-referral,.source-referral[style]{background:rgba(255,255,255,.035);border-color:var(--line)}
+.source-referral[style]{background:rgba(13,36,64,.58)!important;border-color:rgba(106,169,255,.28)!important}
+.lead-spot{background:linear-gradient(135deg,#0d2038,#0a192d);border-color:rgba(106,169,255,.26)}
+.translation-corner{background:rgba(6,17,31,.55)}
+.se-spot{background:var(--blue-pale);border-color:rgba(106,169,255,.24)}
+.level-side.target{background:linear-gradient(150deg,#211711,#121720);border-color:#563424}
+.level-side.target .level-badge{color:#ffae82}
+.level-proof .lp{background:rgba(255,255,255,.03)}
+.ask{background:linear-gradient(160deg,#1c1613,#111a27);border-color:rgba(255,123,69,.25)}
+.ask .ask-k{color:#ff9d76}
+.gj-focus{background:rgba(255,255,255,.04)}
+.gj-track:before{background:linear-gradient(90deg,#6aa9ff,#2ed3ad 48%,#ff7b45)}
+.gj-step:nth-child(2) .gj-dot{border-color:#39c4bd}
+.gj-step:nth-child(3) .gj-dot{border-color:#2ed3ad}
+.gj-step:nth-child(4) .gj-dot{border-color:#eab35c}
+.gj-step:nth-child(5) .gj-dot{border-color:#ff7b45}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--blue) 0 var(--fill,50%),rgba(255,255,255,.13) var(--fill,50%) 100%)}
+input[type=range]::-moz-range-track{background:rgba(255,255,255,.13)}
+.preset.active{background:var(--blue);color:#03111f;border-color:var(--blue)}
+.chart-card,.conc-card,.cash-card,.source-card,.growth-card,.funnel-card,.platform-card,.deal-card,.battle,.q-card,.level-card,.growth-journey,.okr-card,.note-block,.fix{box-shadow:0 12px 34px rgba(0,0,0,.16)}
+/* vacuum gauge in the rail */
+.rail-gauge{margin:18px 0 6px;padding:10px 10px 8px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,rgba(15,35,60,.78),rgba(5,12,24,.8));position:relative;overflow:hidden}
+.rail-gauge::after{content:"";position:absolute;right:-25px;top:-35px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,rgba(255,123,69,.22),transparent 70%);pointer-events:none}
+.rg-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:6.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;position:relative;z-index:1}
+.rg-top b{color:#9dc5ff;font-weight:600;letter-spacing:.04em}
+.rail-gauge svg{display:block;width:100%;height:64px;margin-top:2px;position:relative;z-index:1}
+.rail-gauge text{font-family:var(--mono);font-size:5px;fill:#7086a0;letter-spacing:.02em}
+.rail-gauge .rg-val{display:flex;justify-content:flex-end;align-items:baseline;gap:4px;font-family:var(--mono);font-size:6.5px;color:var(--muted);letter-spacing:.08em;position:relative;z-index:1}
+.rail-gauge .rg-val b{font-size:16px;line-height:1;color:var(--ink);font-weight:650;letter-spacing:-.02em}
+@media (max-height:820px){.rail-gauge{display:none}}
+/* print stays light */
+@media print{
+  :root{--paper:#fff;--paper-2:#fff;--card:#fff;--ink:#15191d;--ink-2:#303840;--muted:#69737d;--faint:#98a0a8;--line:rgba(21,25,29,.13);--line-2:rgba(21,25,29,.07);--blue:#155eef;--blue-2:#6b9cff;--blue-pale:#e8efff;--orange:#ef642e;--orange-pale:#fff0e8;--green:#0b7a5a;--green-pale:#e7f5ef;--yellow:#e7a23c}
+  #starfield,.rail-gauge,.hero-mission{display:none!important}
+  body{background:#fff!important;color:#15191d}
+}
 </style>
 </head>
 <body class="js">
+<canvas id="starfield" aria-hidden="true"></canvas>
 <a class="skip" href="#brief">跳到汇报正文</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <aside class="rail" aria-label="章节导航">
   <a class="rail-brand" href="#top" aria-label="云姆 2026 年度复盘封面">
     <span class="brand-box">YM</span>
-    <span><strong>YUNMU</strong><small>2026 / YEAR IN REVIEW</small></span>
+    <span><strong>YUNMU</strong><small>2026 / MISSION REPORT</small></span>
   </a>
   <nav id="toc">
     <a href="#top" class="active"><span class="n">00</span><span>封面</span></a>
@@ -802,8 +905,21 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px
     <a href="#plan"><span class="n">07</span><span>2027 年度规划</span></a>
     <a href="#notes"><span class="n">08</span><span>口径与备注</span></a>
   </nav>
+  <div class="rail-gauge" aria-hidden="true">
+    <div class="rg-top"><span>ORBIT LOG</span><b id="gaugeNum">000</b></div>
+    <svg viewBox="0 0 120 68">
+      <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6aa9ff"/><stop offset=".55" stop-color="#2ed3ad"/><stop offset="1" stop-color="#ff7b45"/></linearGradient></defs>
+      <path d="M 14 58 A 46 46 0 0 1 106 58" fill="none" stroke="rgba(160,188,225,.16)" stroke-width="6" stroke-linecap="round"/>
+      <path id="gaugeArc" d="M 14 58 A 46 46 0 0 1 106 58" fill="none" stroke="url(#gaugeGrad)" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5"/>
+      <path d="M 25 58 A 35 35 0 0 1 34 37 M 95 58 A 35 35 0 0 0 86 37" fill="none" stroke="rgba(190,214,245,.25)" stroke-width="1" stroke-dasharray="1.5 5"/>
+      <text x="7" y="67">0</text><text x="55" y="11">50</text><text x="105" y="67">100</text>
+      <line id="gaugeNeedle" x1="60" y1="58" x2="60" y2="22" stroke="#eaf3ff" stroke-width="2.2" stroke-linecap="round" transform="rotate(-90 60 58)"/>
+      <circle cx="60" cy="58" r="4" fill="#0b1626" stroke="#eaf3ff" stroke-width="1.5"/>
+    </svg>
+    <div class="rg-val"><b id="gaugePct">0</b><span>% MISSION</span></div>
+  </div>
   <div class="rail-foot">
-    数据快照<br><strong>2026.12.21</strong><br>
+    MISSION SNAPSHOT<br><strong>2026.12.21</strong><br>
     <span>INTERNAL · EDDIE LI</span>
     <span class="private">internal only</span>
   </div>
@@ -818,17 +934,18 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px
 <!-- ============ COVER ============ -->
 <header class="hero" id="top">
   <div class="hero-top">
-    <div class="hero-kicker">Shanghai Yunmu · International Trade · Annual Review</div>
+    <div class="hero-kicker">Shanghai Yunmu · Vacuum Systems · 2026 Mission Report</div>
     <div class="hero-owner">Prepared for <b>Eddie Li</b><br>Shanghai Yunmu Information Technology Co., Ltd.</div>
   </div>
   <div class="hero-main">
     <div class="hero-copy">
-      <div class="hero-overline">YUNMU / 2026 / 经营复盘</div>
+      <div class="hero-overline">YUNMU / 2026 / 真空任务年报</div>
       <h1>
         <span class="year">2026</span>
         <span class="title-line">年度经营复盘</span>
       </h1>
-      <p class="hero-lede">从平台询盘、开发信，到合同、回款与客户资产——<br>一份可以被追问、也可以被验证的年度答卷。<strong>数字先说结论，故事再讲原因。</strong></p>
+      <div class="hero-mission">VACUUM → ORBIT <span>·</span> 2026 MISSION LOG</div>
+      <p class="hero-lede">从平台询盘、开发信，到合同、回款与客户资产——<br>一份从真空走向轨道的 2026 航行日志。<strong>数字先说结论，故事再讲原因。</strong></p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#brief">开始看结论 <span class="arrow">↓</span></a>
         <a class="btn btn-ghost" href="#plan">直接看 2027 年度规划 <span class="arrow">→</span></a>
@@ -854,7 +971,7 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px
           <circle cx="250" cy="250" r="194" fill="none" stroke="rgba(123,165,255,.45)" stroke-width="1" stroke-dasharray="1 14"/>
           <circle cx="250" cy="250" r="153" fill="none" stroke="rgba(255,255,255,.15)" stroke-width=".8"/>
         </g>
-        <text><textPath href="#orbitTextPath" startOffset="4%">YUNMU INTERNATIONAL · 2026 YEAR IN REVIEW · 11 CONTRACTS · 10 CUSTOMERS · </textPath></text>
+        <text><textPath href="#orbitTextPath" startOffset="4%">YUNMU INTERNATIONAL · 2026 MISSION REPORT · VACUUM → ORBIT · 11 CONTRACTS · 10 CUSTOMERS · </textPath></text>
         <g fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1">
           <path d="M250 44v16M250 440v16M44 250h16M440 250h16"/>
         </g>
@@ -864,7 +981,7 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px
       </svg>
       <div class="orbit-core">
         <span class="core-year">26</span>
-        <span class="core-sub">YUNMU / REVIEW</span>
+        <span class="core-sub">VACUUM → ORBIT</span>
       </div>
       <div class="orbit-chip c1"><i></i>11 份业务合同</div>
       <div class="orbit-chip c2 orange"><i></i>77.6% · 最大客户</div>
@@ -895,8 +1012,8 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px
     </div>
   </div>
   <div class="hero-scroll">
-    <span><span class="dot"></span>Scroll for the one-page answer</span>
-    <span>Data snapshot · 2026.12.21 · 复核 16:28</span>
+    <span><span class="dot"></span>SCROLL TO LAUNCH · MISSION LOG</span>
+    <span>Data snapshot · 2026.12.21 · 复核 17:50</span>
   </div>
 </header>
 
@@ -904,7 +1021,7 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px
 <section class="chapter" id="brief">
   <div class="chapter-head reveal">
     <div>
-      <p class="eyebrow">01 / The one-page answer</p>
+      <p class="eyebrow">MISSION 01 / THE ONE-PAGE ANSWER</p>
       <h2>如果只看一屏：<br><em>四个数字，两句话。</em></h2>
     </div>
     <p class="lead">真正的 2026 盘子比平台后台大得多：<strong>11 份业务合同、10 位客户、USD 18,116.75 已到账</strong>。但成绩高度集中在一个人、一笔邮件开发大单上——这不是一个可以安心复制的结构。</p>
@@ -971,7 +1088,7 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px
 <section class="chapter" id="money">
   <div class="chapter-head reveal">
     <div>
-      <p class="eyebrow">02 / Revenue, cash &amp; concentration</p>
+      <p class="eyebrow">MISSION 02 / REVENUE, CASH &amp; CONCENTRATION</p>
       <h2>一年 11 份合同，<br><em>一单占了 77.6%。</em></h2>
     </div>
     <p class="lead">外贸合同 <strong>USD 18,368.75 + EUR 609 + CNY 1,000</strong>，另内贸 CNY 2,768。业务口径不含 HGS 测试单 USD 100。<strong>没有成本 / 毛利数据</strong>，本页只讲合同额与到账，不讲利润。</p>
@@ -1090,7 +1207,7 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px
 <section class="chapter" id="customers">
   <div class="chapter-head reveal">
     <div>
-      <p class="eyebrow">03 / Where customers come from</p>
+      <p class="eyebrow">MISSION 03 / CUSTOMER ORIGINS</p>
       <h2>客户从哪来：<br><em>四个入口，四本账。</em></h2>
     </div>
     <p class="lead">按核对后的口径：<strong>阿里 63 位客户会话、MIC 20 位 TM 会话、官网直接 RFQ 22 封（17 位新客户）、开发信 7 家回复</strong>；Thomas 已归<strong>邮件开发</strong>（1 位，USD 14,264）。<strong>邮件开发合计 25 位</strong> = 17 位官网新客 + 7 家开发信回复 + Thomas 1 位。四个入口不能相加。</p>
@@ -1260,7 +1377,7 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px
 <section class="chapter" id="channels">
   <div class="chapter-head reveal">
     <div>
-      <p class="eyebrow">04 / Channel effectiveness</p>
+      <p class="eyebrow">MISSION 04 / CHANNEL TELEMETRY</p>
       <h2>冷邮件是漏斗，<br><em>回复是唯一结果。</em></h2>
     </div>
     <p class="lead">1,945 封开发信 → 7 家真实回复（0.86%）；先看漏斗，再算 token，再看 2027 的取舍。</p>
@@ -1341,7 +1458,7 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px
 <section class="chapter" id="review">
   <div class="chapter-head reveal">
     <div>
-      <p class="eyebrow">05 / What we learned</p>
+      <p class="eyebrow">MISSION 05 / FLIGHT REVIEW</p>
       <h2>先承认三件事，<br><em>再谈增长。</em></h2>
     </div>
     <p class="lead">有些是<strong>口径修正</strong>，有些是<strong>结构性问题</strong>。把已确认的写死，把还没解决的摆上桌，2027 才值得讨论。</p>
@@ -1373,7 +1490,7 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px
 <section class="chapter" id="growth">
   <div class="chapter-head reveal">
     <div>
-      <p class="eyebrow">06 / Personal growth</p>
+      <p class="eyebrow">MISSION 06 / CREW GROWTH</p>
       <h2>业务是答卷，<br><em>成长是底气。</em></h2>
     </div>
     <p class="lead">2026 不只交出合同和回款，也完成了一次能力升级：<strong>从做单到看盘、从等询盘到建系统、从单点动作到可复用方法</strong>。这一章写给自己，也写给 2027。</p>
@@ -1485,7 +1602,7 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px
 <section class="chapter" id="plan">
   <div class="chapter-head reveal">
     <div>
-      <p class="eyebrow">07 / 2027 annual plan</p>
+      <p class="eyebrow">MISSION 07 / NEXT ORBIT</p>
       <h2>2027：从“一单定全年”，<br><em>到三条增长曲线。</em></h2>
     </div>
     <p class="lead">目标不是拍脑袋，是假设的加总。下面的沙盘把 <strong>存量续购、Thomas 复购、新客首单</strong>拆开；拖动滑块，就能看到推算合同额与对 2026 的增长。<strong>示例参数，不是已批准目标。</strong></p>
@@ -1704,7 +1821,7 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px
 <section class="chapter" id="notes">
   <div class="chapter-head reveal">
     <div>
-      <p class="eyebrow">08 / Sources &amp; definitions</p>
+      <p class="eyebrow">MISSION 08 / DATA TELEMETRY</p>
       <h2>口径说清楚，<br><em>数字才站得住。</em></h2>
     </div>
     <p class="lead">这是一份内部经营复盘，不是审计报告。所有数字都可回到系统截图 / 发信记录 / 企业微信邮件；这份页面不替代财务关账。</p>
@@ -1745,12 +1862,12 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px
       </div>
     </div>
   </div>
-  <div class="section-foot" style="margin-top:28px">版本：交互式 UI v3.1（双通道能力水位：外贸业务员 + 真空设备销售工程师） · 2026-12-21 · 数据快照 16:28（Asia/Shanghai）｜设计：Eddie Li / YUNMU International｜内部使用，请勿外传。</div>
+  <div class="section-foot" style="margin-top:28px">版本：交互式 UI v4.0 · VACUUM → ORBIT（真空 × 太空主题） · 2026-12-21 · 数据快照 17:50（Asia/Shanghai）｜设计：Eddie Li / YUNMU International｜内部使用，请勿外传。</div>
 </section>
 
 </main>
 <footer class="pagefoot">
-  <div class="foot-brand"><i></i><span>YUNMU INTERNATIONAL · 2026 YEAR IN REVIEW</span></div>
+  <div class="foot-brand"><i></i><span>YUNMU INTERNATIONAL · 2026 MISSION REPORT</span></div>
   <div>Made for the people who make the numbers happen. · <a href="#top">Back to top ↑</a></div>
 </footer>
 
@@ -1909,6 +2026,60 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ============ print: open all details ============ */
 window.addEventListener('beforeprint', ()=>{ document.querySelectorAll('details').forEach(d=>d.open=true); });
+</script>
+
+<script>
+/* ================= VACUUM × ORBIT / starfield + rail gauge ================= */
+(function(){
+  const canvas=document.getElementById('starfield'); if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w=0,h=0,dpr=1,stars=[],raf=0,nextMeteor=0,meteor=null;
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2); w=window.innerWidth; h=window.innerHeight;
+    canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+    canvas.style.width=w+'px'; canvas.style.height=h+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.max(45,Math.min(180,Math.round(w*h/10000)));
+    stars=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.1+.22,a:Math.random()*.48+.18,p:Math.random()*Math.PI*2,s:Math.random()*.9+.35,c:Math.random()<.07?'#ffc6a1':(Math.random()<.22?'#b9d5ff':'#f5f8ff')}));
+  }
+  function draw(t){
+    ctx.clearRect(0,0,w,h);
+    const time=t/1000;
+    for(const st of stars){
+      const tw=reduce?1:.6+.4*Math.sin(time*st.s+st.p);
+      ctx.globalAlpha=st.a*tw; ctx.fillStyle=st.c; ctx.beginPath(); ctx.arc(st.x,st.y,st.r,0,6.283); ctx.fill();
+    }
+    if(!reduce){
+      if(t>nextMeteor){
+        meteor={x:w*(.15+Math.random()*.55),y:h*(.08+Math.random()*.25),vx:5+Math.random()*3,vy:2+Math.random()*1.2,life:1};
+        nextMeteor=t+9000+Math.random()*7000;
+      }
+      if(meteor){
+        const m=meteor; ctx.globalAlpha=.55*m.life; ctx.strokeStyle='#d9e9ff'; ctx.lineWidth=1.1; ctx.beginPath(); ctx.moveTo(m.x,m.y); ctx.lineTo(m.x-m.vx*8,m.y-m.vy*8); ctx.stroke();
+        m.x+=m.vx; m.y+=m.vy; m.life-=.028; if(m.life<=0||m.x>w+30||m.y>h+30) meteor=null;
+      }
+    }
+    ctx.globalAlpha=1;
+  }
+  function tick(t){ draw(t); if(!reduce) raf=requestAnimationFrame(tick); }
+  let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>{resize(); draw(performance.now());},160);});
+  resize(); draw(performance.now()); if(!reduce) raf=requestAnimationFrame(tick);
+})();
+(function(){
+  const arc=document.getElementById('gaugeArc'), needle=document.getElementById('gaugeNeedle'), num=document.getElementById('gaugeNum'), pct=document.getElementById('gaugePct');
+  if(!arc) return;
+  const C=144.5;
+  function update(){
+    const h=document.documentElement.scrollHeight-window.innerHeight;
+    const f=Math.max(0,Math.min(1,window.scrollY/Math.max(1,h)));
+    arc.style.strokeDashoffset=(C*(1-f)).toFixed(1);
+    needle.setAttribute('transform','rotate('+(-90+f*180).toFixed(1)+' 60 58)');
+    num.textContent=String(Math.round(f*100)).padStart(3,'0');
+    pct.textContent=Math.round(f*100);
+  }
+  addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
+})();
 </script>
 </body>
 </html>
