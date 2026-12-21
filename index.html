@@ -1,0 +1,1914 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="YUNMU · 2026 年度经营复盘">
+<meta property="og:description" content="一份可以被追问、也可以被验证的年度答卷。">
+<title>云姆 2026 年度经营复盘｜YUNMU Year in Review</title>
+<style>
+/* ============ tokens ============ */
+:root{
+  --paper:#f1ede4;
+  --paper-2:#f8f5ee;
+  --card:#fbf9f4;
+  --ink:#15191d;
+  --ink-2:#303840;
+  --muted:#69737d;
+  --faint:#98a0a8;
+  --line:rgba(21,25,29,.13);
+  --line-2:rgba(21,25,29,.07);
+  --blue:#155eef;
+  --blue-2:#6b9cff;
+  --blue-pale:#e8efff;
+  --orange:#ef642e;
+  --orange-pale:#fff0e8;
+  --green:#0b7a5a;
+  --green-pale:#e7f5ef;
+  --yellow:#e7a23c;
+  --dark:#0d1218;
+  --dark-2:#121a23;
+  --dark-line:rgba(255,255,255,.13);
+  --cream:#f4efe3;
+  --cream-2:#c5c9cc;
+  --radius:22px;
+  --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif SC",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{
+  margin:0;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;
+  background:
+    radial-gradient(900px 580px at 102% 0%,rgba(21,94,239,.07),transparent 62%),
+    linear-gradient(180deg,var(--paper) 0%,#eee9df 100%);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+code,kbd{font-family:var(--mono)}
+.progress{position:fixed;inset:0 0 auto 0;height:3px;background:var(--blue);width:0;z-index:200;transition:width .08s linear}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;z-index:300}
+.skip:focus{left:10px;top:10px}
+
+/* ============ rail ============ */
+.rail{position:fixed;inset:0 auto 0 0;width:218px;padding:30px 22px 24px;display:flex;flex-direction:column;z-index:100;
+  border-right:1px solid var(--line);background:rgba(241,237,228,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.rail-brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-bottom:38px}
+.brand-box{display:grid;place-items:center;width:38px;height:38px;background:var(--ink);color:var(--cream);border-radius:11px;font-weight:800;letter-spacing:-.06em;font-size:15px;box-shadow:0 6px 14px rgba(21,25,29,.16)}
+.rail-brand strong{display:block;font-size:14.5px;letter-spacing:.16em;line-height:1.15}
+.rail-brand small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.11em;color:var(--muted);margin-top:4px}
+.rail nav{display:flex;flex-direction:column;gap:0}
+.rail nav a{position:relative;display:flex;align-items:baseline;gap:12px;text-decoration:none;padding:10px 0 10px 12px;color:var(--muted);font-size:12.5px;border-left:1.5px solid transparent;transition:color .2s,border-color .2s,transform .2s}
+.rail nav a .n{font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.04em;transition:color .2s}
+.rail nav a:hover{color:var(--ink);transform:translateX(2px)}
+.rail nav a.active{color:var(--ink);border-left-color:var(--blue);font-weight:650}
+.rail nav a.active .n{color:var(--blue)}
+.rail-foot{margin-top:auto;font-family:var(--mono);font-size:9.5px;line-height:1.7;color:var(--muted);letter-spacing:.02em}
+.rail-foot strong{font-weight:600;color:var(--ink)}
+.rail-foot .private{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:5px 8px;border:1px solid var(--line);border-radius:99px;font-size:8px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.rail-foot .private::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--orange)}
+.mobilebar{display:none}
+
+/* ============ shell ============ */
+.shell{margin-left:218px;padding:0 54px;max-width:1700px}
+.chapter{padding:82px 0 20px;position:relative}
+.chapter + .chapter{margin-top:42px}
+.chapter + .chapter::before{content:"";display:block;position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+.chapter-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.7fr);gap:54px;align-items:end;margin-bottom:34px}
+.eyebrow{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);margin:0 0 14px;font-weight:600}
+.eyebrow::before{content:"";width:24px;height:1px;background:currentColor;opacity:.75}
+h2{font-size:clamp(30px,3.1vw,47px);line-height:1.17;letter-spacing:-.045em;margin:0;font-weight:760;max-width:790px;text-wrap:balance}
+h2 em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.03em}
+.lead{font-size:13.5px;line-height:1.85;color:var(--muted);margin:0;max-width:410px;text-align:left}
+.lead strong{color:var(--ink);font-weight:650}
+.section-foot{font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;color:var(--muted);margin-top:13px;line-height:1.7}
+.section-foot b{color:var(--ink);font-weight:600}
+
+/* ============ reveal ============ */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.09s}
+.js .reveal.d2{transition-delay:.18s}
+.js .reveal.d3{transition-delay:.27s}
+
+/* ============ hero ============ */
+.hero{position:relative;margin:0 -54px 42px;padding:52px 54px 38px;border-radius:0 0 34px 34px;overflow:hidden;isolation:isolate;color:var(--cream);background:var(--dark)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(900px 500px at 81% 46%,rgba(21,94,239,.33),transparent 64%),
+  radial-gradient(650px 360px at 94% 92%,rgba(239,100,46,.12),transparent 65%),
+  linear-gradient(180deg,rgba(255,255,255,.025),transparent 42%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:66px 66px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.2) 76%,transparent)}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:58px}
+.hero-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;color:#96a1af;text-transform:uppercase;display:flex;align-items:center;gap:11px}
+.hero-kicker::before{content:"";width:26px;height:1px;background:#7e8b9b}
+.hero-owner{font-family:var(--mono);font-size:9px;letter-spacing:.09em;color:#99a4b0;text-align:right;line-height:1.6}
+.hero-owner b{color:#eef1f4;font-weight:600}
+.hero-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr);gap:26px;align-items:center}
+.hero-copy{position:relative;z-index:2}
+.hero-overline{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--blue-2);margin-bottom:9px}
+.hero h1{margin:0;font-weight:820;letter-spacing:-.065em;line-height:.87}
+.hero .year{display:block;font-size:clamp(128px,15.4vw,230px);letter-spacing:-.095em;line-height:.77;margin-left:-8px;background:linear-gradient(102deg,#fffdf6 12%,#c3cbd5 82%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 14px 34px rgba(0,0,0,.24))}
+.hero .title-line{display:block;font-family:var(--serif);font-size:clamp(32px,3.7vw,55px);font-weight:500;letter-spacing:-.035em;color:#f0eadf;margin-top:16px;padding-left:3px}
+.hero-lede{margin:28px 0 0;max-width:540px;color:#c6cdd5;font-size:15px;line-height:1.85;letter-spacing:.005em}
+.hero-lede strong{color:#fff;font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:99px;padding:11px 17px;text-decoration:none;font-size:12px;font-weight:600;border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 22px rgba(21,94,239,.28)}
+.btn-ghost{border-color:rgba(255,255,255,.25);color:#edf0f4;background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn .arrow{font-family:var(--mono);font-size:11px;opacity:.7}
+.hero-orbit{position:relative;justify-self:center;width:min(100%,470px);aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(0 25px 35px rgba(0,0,0,.25))}
+.orbit-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orbit-spin{transform-origin:250px 250px;animation:spin 64s linear infinite}
+.orbit-svg text{font-family:var(--mono);font-size:8.2px;letter-spacing:.19em;fill:#b5bfcb;text-transform:uppercase}
+.orbit-svg .o-label{font-size:8px;letter-spacing:.22em;fill:#8290a0}
+.orbit-svg .o-caption{font-family:var(--mono);font-size:8px;letter-spacing:.13em;fill:#c8d0d8}
+.orbit-core{position:relative;z-index:2;width:41%;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 38% 28%,#2e5bc6 0%,#1a3f9c 54%,#0f2a6f 100%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 0 40px rgba(255,255,255,.08),0 0 80px rgba(21,94,239,.3)}
+.orbit-core .core-year{font-size:clamp(40px,4.2vw,65px);line-height:1;letter-spacing:-.06em;font-weight:750;color:#fff}
+.orbit-core .core-sub{font-size:10px;letter-spacing:.15em;color:#b8cbf4;margin-top:5px}
+.orbit-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid rgba(255,255,255,.15);background:rgba(12,18,24,.72);backdrop-filter:blur(9px);border-radius:99px;font-family:var(--mono);font-size:9px;color:#d5dce5;letter-spacing:.04em;white-space:nowrap}
+.orbit-chip i{display:block;width:5px;height:5px;border-radius:50%;background:var(--blue-2)}
+.orbit-chip.orange i{background:var(--orange)}
+.orbit-chip.c1{top:10%;left:-3%}
+.orbit-chip.c2{top:44%;right:-9%}
+.orbit-chip.c3{bottom:12%;left:2%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--dark-line);margin-top:42px;padding-top:0}
+.hero-stat{padding:20px 22px 4px 0;position:relative}
+.hero-stat + .hero-stat{padding-left:22px;border-left:1px solid var(--dark-line)}
+.hero-stat .s-label{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:#8e9aa8;text-transform:uppercase;margin-bottom:5px}
+.hero-stat .s-value{font-size:clamp(22px,2.2vw,31px);font-weight:680;letter-spacing:-.035em;line-height:1.2;color:#fff;font-variant-numeric:tabular-nums}
+.hero-stat .s-value small{font-size:12px;font-weight:500;letter-spacing:.02em;color:#b7c2ce;margin-left:3px}
+.hero-stat .s-sub{font-size:10.5px;color:#8d99a7;margin-top:4px;line-height:1.5}
+.hero-scroll{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-family:var(--mono);font-size:8.5px;letter-spacing:.09em;color:#758392;text-transform:uppercase}
+.hero-scroll .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--blue-2);margin-right:8px;animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+
+/* ============ generic bits ============ */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);position:relative;overflow:hidden}
+.card-topline{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card-topline b{color:var(--ink);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:99px;font-family:var(--mono);font-size:9px;letter-spacing:.02em;background:rgba(21,25,29,.06);color:var(--ink-2);white-space:nowrap}
+.pill.blue{background:var(--blue-pale);color:var(--blue)}
+.pill.orange{background:var(--orange-pale);color:#b8481c}
+.pill.green{background:var(--green-pale);color:var(--green)}
+.pill .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+.q{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid currentColor;font-family:var(--mono);font-size:9px;font-weight:600;opacity:.65;vertical-align:middle;cursor:help}
+.rule{height:1px;background:var(--line);margin:26px 0}
+.smallcaps{font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.hint{font-size:11px;line-height:1.7;color:var(--muted)}
+
+/* ============ brief ============ */
+.brief-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.kpi-tile{padding:22px 21px 20px;min-height:205px;display:flex;flex-direction:column;justify-content:space-between;border-radius:19px;transition:transform .25s,box-shadow .25s}
+.kpi-tile:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(21,25,29,.08)}
+.kpi-tile .k-index{font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:.05em}
+.kpi-tile .k-label{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:22px 0 6px}
+.kpi-tile .k-value{font-size:clamp(33px,3.2vw,47px);font-weight:750;line-height:1.02;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.kpi-tile .k-value .unit{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:5px}
+.kpi-tile .k-value .slash{font-family:var(--serif);font-style:italic;font-size:.58em;font-weight:400;color:var(--faint);margin:0 5px}
+.kpi-tile .k-foot{font-size:11.5px;line-height:1.65;color:var(--muted);margin-top:14px}
+.kpi-tile .k-foot b{color:var(--ink);font-weight:600}
+.kpi-tile.blue{background:linear-gradient(155deg,#f7faff,#eaf1ff 100%)}
+.kpi-tile.blue .k-value{color:var(--blue)}
+.kpi-tile.orange{background:linear-gradient(155deg,#fff8f3,#ffede3 100%)}
+.kpi-tile.orange .k-value{color:#c64b1d}
+.kpi-tile.dark{background:linear-gradient(160deg,#171e27,#0b1016 100%);color:var(--cream);border-color:transparent}
+.kpi-tile.dark .k-label,.kpi-tile.dark .k-index{color:#8996a5}
+.kpi-tile.dark .k-foot{color:#a9b4c0}
+.kpi-tile.dark .k-foot b{color:#fff}
+.kpi-tile.dark .k-value{color:#fff}
+.kpi-tile.dark .k-value .unit{color:#9ca8b5}
+.thesis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:38px}
+.thesis-item{padding:24px 28px 8px 0}
+.thesis-item + .thesis-item{padding-left:28px;border-left:1px solid var(--line)}
+.thesis-item .t-index{font-family:var(--mono);font-size:10px;color:var(--blue);letter-spacing:.06em}
+.thesis-item h3{font-size:16.5px;line-height:1.45;letter-spacing:-.02em;margin:10px 0 8px;font-weight:680}
+.thesis-item p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+.thesis-item p b{color:var(--ink);font-weight:650}
+.mini-map{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.mini-map a{text-decoration:none;color:var(--muted);font-family:var(--mono);font-size:9px;letter-spacing:.02em;border:1px solid var(--line);border-radius:99px;padding:6px 10px;transition:all .2s}
+.mini-map a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ============ money ============ */
+.money-top{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(320px,.66fr);gap:16px;align-items:stretch}
+.chart-card{padding:24px 25px 20px}
+.toggle-group{display:inline-flex;padding:3px;border-radius:99px;background:rgba(21,25,29,.06);gap:2px}
+.toggle-group button{border:0;background:transparent;border-radius:99px;font-family:var(--mono);font-size:9.5px;padding:6px 11px;color:var(--muted);transition:all .2s;white-space:nowrap}
+.toggle-group button.active{background:var(--ink);color:#fff;box-shadow:0 2px 7px rgba(21,25,29,.18)}
+.bars-wrap{margin-top:25px}
+.bars{position:relative;height:310px;display:flex;align-items:flex-end;justify-content:space-around;gap:16px;padding:36px 8px 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0 61px,var(--line-2) 61px 62px)}
+.bar-col{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;z-index:1}
+.bar-col .bar-val{font-family:var(--mono);font-size:10px;color:var(--ink-2);font-weight:600;letter-spacing:-.01em;margin-bottom:7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar-col .bar-val.zero{color:var(--faint);font-weight:400}
+.bar-col .bar-fill{width:min(66px,78%);min-height:3px;border-radius:9px 9px 5px 5px;background:linear-gradient(180deg,var(--blue-2),var(--blue));transition:height .65s cubic-bezier(.2,.75,.25,1),background .3s;box-shadow:0 9px 20px rgba(21,94,239,.16)}
+.bar-col.is-thomas .bar-fill{background:linear-gradient(180deg,#ff9560,var(--orange));box-shadow:0 9px 20px rgba(239,100,46,.2)}
+.bar-col .bar-month{position:absolute;bottom:-24px;font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.03em}
+.bar-col .bar-sub{position:absolute;bottom:-40px;font-family:var(--mono);font-size:8px;color:var(--faint);white-space:nowrap}
+.chart-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px}
+.chart-note{font-size:11.5px;line-height:1.65;color:var(--muted);margin-top:44px;min-height:40px}
+.chart-note b{color:var(--ink);font-weight:650}
+.conc-card{padding:24px 23px 20px;display:flex;flex-direction:column}
+.conc-head{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.conc-big{font-size:42px;line-height:1;letter-spacing:-.055em;font-weight:750;color:var(--orange);margin-top:16px}
+.conc-big small{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0;margin-left:5px}
+.conc-sub{font-size:11px;color:var(--muted);line-height:1.7;margin:8px 0 21px}
+.conc-list{display:flex;flex-direction:column;gap:10px}
+.conc-row{display:grid;grid-template-columns:minmax(72px,auto) minmax(60px,1fr) 76px;gap:9px;align-items:center}
+.conc-name{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+.conc-name span{color:var(--faint);font-size:9px;font-family:var(--mono);margin-left:4px}
+.conc-track{height:6px;border-radius:99px;background:rgba(21,25,29,.07);overflow:hidden}
+.conc-fill{height:100%;border-radius:99px;background:#9db8ef;transition:width .6s ease}
+.conc-row.top .conc-fill{background:var(--orange)}
+.conc-row.top .conc-name{font-weight:650;color:var(--ink)}
+.conc-amt{font-family:var(--mono);font-size:9.5px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.conc-row.top .conc-amt{color:var(--orange);font-weight:600}
+.conc-foot{margin-top:auto;padding-top:15px;font-size:10.5px;line-height:1.7;color:var(--muted);border-top:1px solid var(--line);}
+.deal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:30px 0 12px}
+.deal-head .dh-title{font-size:18px;font-weight:680;letter-spacing:-.02em;margin-top:4px}
+.deal-grid{display:grid;grid-template-columns:minmax(280px,.52fr) minmax(0,1.48fr);gap:16px;align-items:stretch}
+.deal-mix-card,.deal-table-card{padding:22px 22px 18px}
+.deal-big{font-size:36px;font-weight:760;letter-spacing:-.045em;line-height:1.05;color:var(--ink);margin:14px 0 3px}
+.deal-big small{font-family:var(--mono);font-size:8.5px;font-weight:500;letter-spacing:.01em;color:var(--muted);display:block;margin-top:7px;line-height:1.7}
+.deal-bars{display:grid;gap:11px;margin-top:17px}
+.dbar-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:11px;color:var(--ink-2);margin-bottom:5px}
+.dbar-head b{font-family:var(--mono);font-size:9.5px;color:var(--ink);font-weight:600;white-space:nowrap}
+.dbar-track{height:7px;background:rgba(21,25,29,.07);border-radius:99px;overflow:hidden}
+.dbar-track i{display:block;height:100%;border-radius:99px}
+.deal-mix-note{margin-top:16px;padding-top:11px;border-top:1px solid var(--line);font-size:10px;line-height:1.75;color:var(--muted)}
+.deal-table{min-width:680px;font-size:10.5px}
+.deal-table td{padding:9px 8px;line-height:1.55;vertical-align:top}
+.deal-table th{padding:8px 8px 7px}
+.deal-table td.num{font-size:10px}
+.deal-table .cust{font-weight:650;color:var(--ink);white-space:nowrap}
+.deal-table .cust small{display:block;font-family:var(--mono);font-size:8px;color:var(--faint);font-weight:400;margin-top:2px}
+.deal-table .prod{max-width:300px;line-height:1.6}
+.deal-table .prod small{display:block;color:var(--faint);font-size:9px;margin-top:3px}
+.catpill{display:inline-block;font-family:var(--mono);font-size:8px;letter-spacing:.01em;border-radius:99px;padding:2px 6px;white-space:nowrap}
+.cat-valve{background:#fff0e7;color:#b54a1f;border:1px solid #ffdac7}
+.cat-bellows{background:#eaf2ff;color:#155eef;border:1px solid #d5e2ff}
+.cat-custom{background:#eaf8f3;color:#0b7a5a;border:1px solid #cdeee1}
+.cat-clamp{background:#f1ecff;color:#6b4ed4;border:1px solid #e3daff}
+.cat-other{background:#f3f1ed;color:#6b665c;border:1px solid #e6e1d8}
+.cash-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:28px 0 12px}
+.cash-statuses{display:flex;gap:6px;flex-wrap:wrap}
+.cash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.cash-card{padding:19px 20px 17px;border-radius:18px}
+.cash-card .c-code{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.cash-card .c-main{font-size:31px;font-weight:720;letter-spacing:-.045em;line-height:1.1;margin-top:13px;font-variant-numeric:tabular-nums}
+.cash-card .c-main small{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:3px}
+.cash-card .c-line{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:11px;font-size:10.5px;color:var(--muted);line-height:1.6}
+.cash-card .c-line b{color:var(--ink);font-weight:600;font-family:var(--mono);font-size:10.5px}
+.cash-card .c-note{font-size:10.5px;line-height:1.67;color:var(--muted);margin-top:11px;border-top:1px solid var(--line);padding-top:9px}
+.cash-card.usd{border-top:3px solid var(--blue)}
+.cash-card.eur{border-top:3px solid var(--green)}
+.cash-card.cny{border-top:3px solid var(--yellow)}
+.drawer{margin-top:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.drawer summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 2px;cursor:pointer;font-size:12.5px;font-weight:600}
+.drawer summary::-webkit-details-marker{display:none}
+.drawer summary .sum-meta{font-family:var(--mono);font-size:9px;color:var(--muted);font-weight:400;letter-spacing:.02em;display:flex;align-items:center;gap:11px}
+.drawer summary .plus{display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid var(--line);border-radius:50%;font-size:12px;font-weight:400;transition:transform .25s}
+.drawer[open] summary .plus{transform:rotate(45deg)}
+.table-scroll{overflow-x:auto;padding:0 0 14px}
+table.data{width:100%;border-collapse:collapse;min-width:750px;font-size:11.5px}
+table.data th{font-family:var(--mono);font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:left;padding:9px 10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.data td{padding:10px 10px;border-bottom:1px solid var(--line-2);vertical-align:middle;color:var(--ink-2)}
+table.data tr:last-child td{border-bottom:0}
+table.data tr.test td{color:var(--faint);background:rgba(21,25,29,.025);font-style:italic}
+table.data td.num{font-family:var(--mono);font-size:10.5px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data td b{font-weight:650;color:var(--ink)}
+table.data .st{font-family:var(--mono);font-size:8.5px;letter-spacing:.02em;white-space:nowrap}
+
+/* ============ customers ============ */
+.cust-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.source-card{padding:25px 25px 21px;min-height:330px;display:flex;flex-direction:column}
+.source-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.source-big{font-size:68px;line-height:.92;letter-spacing:-.075em;font-weight:770;margin-top:19px;font-variant-numeric:tabular-nums}
+.source-big small{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:5px}
+.source-title{font-size:14px;font-weight:650;letter-spacing:-.01em;margin:9px 0 0}
+.source-sub{font-size:11px;line-height:1.75;color:var(--muted);margin:7px 0 0;max-width:350px}
+.donut-wrap{display:flex;align-items:center;gap:22px;margin-top:24px}
+.donut{position:relative;width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--blue) 0 48%, #8e76e8 48% 76%, var(--yellow) 76% 100%);flex:0 0 auto;transform:rotate(-22deg)}
+.donut::after{content:"";position:absolute;inset:17px;border-radius:50%;background:var(--card)}
+.donut-center{position:absolute;inset:0;display:grid;place-items:center;z-index:2;transform:rotate(22deg);text-align:center;font-family:var(--mono);font-size:9px;line-height:1.35;color:var(--muted)}
+.donut-center b{display:block;font-family:var(--sans);font-size:24px;line-height:1;color:var(--ink);letter-spacing:-.04em}
+.source-legend{display:flex;flex-direction:column;gap:8px;flex:1}
+.legend-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;color:var(--ink-2)}
+.legend-row span:first-child{display:inline-flex;align-items:center;gap:7px}
+.legend-row i{width:7px;height:7px;border-radius:2px;display:inline-block;background:var(--blue)}
+.legend-row.rfq i{background:#8e76e8}.legend-row.inq i{background:var(--yellow)}
+.legend-row b{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--muted)}
+.source-foot{margin-top:auto;padding-top:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:10px;color:var(--muted);font-family:var(--mono);line-height:1.6}
+.spark{display:flex;align-items:flex-end;gap:5px;height:32px;margin-top:13px}
+.spark i{display:block;background:#b8c9ef;border-radius:3px 3px 1px 1px;width:100%;min-height:3px}
+.spark i.peak{background:var(--blue)}
+.spark-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;color:var(--faint);margin-top:6px;letter-spacing:.02em}
+.ent-number{display:flex;align-items:baseline;gap:10px}
+.ent-number .actual{font-size:68px;line-height:.92;letter-spacing:-.075em;font-weight:770;margin-top:19px}
+.ent-number .ghost{font-size:20px;font-family:var(--serif);color:var(--faint);letter-spacing:-.02em}
+.ent-meta{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:22px}
+.ent-meta .m-box{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:rgba(255,255,255,.35)}
+.ent-meta .m-box .m-label{font-family:var(--mono);font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.ent-meta .m-box .m-val{font-size:14px;font-weight:680;letter-spacing:-.02em}
+.ent-meta .m-box .m-val small{font-size:10px;color:var(--muted);font-weight:400;margin-left:3px}
+.src-bars{display:flex;flex-direction:column;gap:9px;margin-top:17px}
+.src-bar-row{display:grid;grid-template-columns:56px 1fr 48px;gap:9px;align-items:center;font-size:10.5px;color:var(--muted)}
+.src-bar-row b{font-family:var(--mono);font-size:9.5px;text-align:right;color:var(--ink-2);font-weight:500}
+.src-bar-track{height:5px;border-radius:99px;background:rgba(21,25,29,.07);overflow:hidden}
+.src-bar-track i{display:block;height:100%;border-radius:99px;background:#90b0ee}
+.src-bar-row.hot .src-bar-track i{background:var(--orange)}
+.src-bar-row.hot b{color:var(--orange)}
+.tags-line{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}
+.bridge-card{margin-top:16px;padding:22px 24px 20px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;background:var(--ink);color:#f4efe3;border-color:transparent;border-radius:20px;position:relative;overflow:hidden}
+.bridge-card::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 240px at 50% 0%,rgba(21,94,239,.25),transparent 70%);pointer-events:none}
+.bridge-side{position:relative;z-index:1}
+.bridge-side .bs-num{font-size:47px;line-height:1;font-weight:750;letter-spacing:-.055em}
+.bridge-side .bs-label{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#93a0ae;margin-top:7px}
+.bridge-side .bs-sub{font-size:11px;line-height:1.65;color:#b1bcc7;margin-top:7px;max-width:280px}
+.bridge-side.right{text-align:right}
+.bridge-mid{position:relative;z-index:1;text-align:center;min-width:170px}
+.bridge-mid .line{height:1px;width:100%;background:linear-gradient(90deg,transparent,#4b6fc7,transparent);margin-bottom:11px}
+.bridge-mid .match{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:#b7c6dd;text-transform:uppercase}
+.bridge-mid .match strong{display:block;font-family:var(--sans);font-size:23px;letter-spacing:-.03em;color:#fff;margin:4px 0 3px;font-weight:700}
+.bridge-mid .match-sub{font-size:10px;color:#8f9dab;line-height:1.55}
+.cust-details{margin-top:14px}
+.chip-cloud{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 14px}
+.chip-cloud .cl-chip{font-size:10.5px;color:var(--ink-2);background:rgba(21,25,29,.045);border:1px solid var(--line-2);padding:5px 9px;border-radius:99px}
+.cl-chip small{font-family:var(--mono);font-size:8px;color:var(--muted);margin-left:5px}
+
+/* ============ channels ============ */
+.funnel-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.funnel-card{padding:25px 25px 21px;border-top:3px solid var(--blue)}
+.funnel-card.harvest{border-top-color:var(--orange);background:linear-gradient(160deg,#fffaf5,#fbf6ee)}
+.funnel-kicker{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.funnel-big{display:flex;align-items:baseline;gap:10px;margin-top:14px}
+.funnel-big .fb-n{font-size:78px;line-height:.86;font-weight:780;letter-spacing:-.075em;font-variant-numeric:tabular-nums;color:var(--blue)}
+.funnel-card.harvest .fb-n{color:var(--orange)}
+.funnel-big .fb-unit{font-size:15px;font-weight:600;color:var(--ink-2)}
+.funnel-desc{font-size:11.5px;line-height:1.75;color:var(--muted);margin:12px 0 0;max-width:490px}
+.funnel-desc b{color:var(--ink);font-weight:650}
+.metric-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:19px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.metric-cell{padding:13px 12px 12px 0}
+.metric-cell + .metric-cell{border-left:1px solid var(--line);padding-left:14px}
+.metric-cell .mc-num{font-family:var(--mono);font-size:19px;line-height:1.15;letter-spacing:-.035em;font-weight:600;font-variant-numeric:tabular-nums}
+.metric-cell .mc-label{font-size:10px;color:var(--muted);line-height:1.45;margin-top:4px}
+.metric-cell .mc-num small{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:1px}
+.funnel-note{font-size:10.5px;line-height:1.75;color:var(--muted);margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.funnel-note strong{color:var(--ink);font-weight:650}
+.callout{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:13px 15px;background:var(--orange-pale);border:1px solid rgba(239,100,46,.22);margin-top:16px;font-size:11px;line-height:1.7;color:#7a3a1d}
+.callout .ci{flex:0 0 auto;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.04em;padding-top:2px}
+.callout b{color:#4e240f;font-weight:680}
+.platform-head{display:flex;justify-content:space-between;align-items:baseline;margin:31px 0 11px;gap:12px}
+.platform-head h3{font-size:17px;letter-spacing:-.02em;margin:0;font-weight:680}
+.platform-head span{font-size:10.5px;color:var(--muted);font-family:var(--mono)}
+.platform-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.platform-card{padding:22px 23px 18px}
+.platform-name{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.platform-name .pn{font-size:14px;font-weight:680;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.pd-dot{width:8px;height:8px;border-radius:2px;background:var(--blue);display:inline-block}
+.pd-dot.orange{background:var(--orange)}
+.plat-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plat-stat{padding:11px 11px 11px 0}
+.plat-stat + .plat-stat{border-left:1px solid var(--line);padding-left:13px}
+.plat-stat .ps-v{font-family:var(--mono);font-size:17px;font-weight:600;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}
+.plat-stat .ps-l{font-size:9.5px;color:var(--muted);line-height:1.45;margin-top:3px}
+.plat-bullets{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.plat-bullets div{font-size:10.5px;line-height:1.7;color:var(--muted);display:flex;gap:7px}
+.plat-bullets div::before{content:"—";color:var(--faint);flex:0 0 auto}
+.plat-bullets b{color:var(--ink-2);font-weight:600}
+.email-explorer{margin-top:22px;padding:24px 25px 15px}
+.explorer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.explorer-head h3{font-size:19px;letter-spacing:-.025em;margin:0 0 5px;font-weight:700}
+.explorer-head p{margin:0;font-size:11.5px;line-height:1.7;color:var(--muted);max-width:590px}
+.explorer-controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:16px 0 9px}
+.filter-btn{border:1px solid var(--line);background:rgba(255,255,255,.35);border-radius:99px;padding:6px 11px;font-family:var(--mono);font-size:9px;letter-spacing:.01em;color:var(--muted);transition:all .18s}
+.filter-btn:hover{border-color:var(--ink);color:var(--ink)}
+.filter-btn.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.search-wrap{position:relative;margin-left:auto;min-width:200px}
+.search-wrap input{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.5);border-radius:99px;padding:7px 29px 7px 12px;font-size:11px;outline:none;color:var(--ink);font-family:var(--sans)}
+.search-wrap input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,94,239,.09)}
+.search-wrap::after{content:"⌕";position:absolute;right:11px;top:4px;font-size:16px;color:var(--muted)}
+.explorer-count{font-family:var(--mono);font-size:9px;color:var(--muted);margin:2px 0 9px;letter-spacing:.01em}
+.mail-list{display:flex;flex-direction:column;border-top:1px solid var(--line);max-height:560px;overflow:auto;padding-right:4px;scrollbar-width:thin}
+.mail-row{border-bottom:1px solid var(--line-2);flex:0 0 auto}
+.mail-row summary{list-style:none;display:grid;grid-template-columns:27px minmax(135px,.9fr) minmax(190px,2fr) auto 46px;gap:9px;align-items:center;padding:10px 2px;cursor:pointer}
+.mail-row summary::-webkit-details-marker{display:none}
+.mail-no{font-family:var(--mono);font-size:8.5px;color:var(--faint)}
+.mail-co{font-size:11.5px;font-weight:650;color:var(--ink);line-height:1.4}
+.mail-co small{display:block;font-size:9px;font-weight:400;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mail-need{font-size:10.5px;color:var(--muted);line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mail-tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.mtag{font-family:var(--mono);font-size:7.5px;padding:2px 5px;border-radius:4px;background:rgba(21,25,29,.055);color:var(--muted);white-space:nowrap}
+.mtag.ex{background:var(--blue-pale);color:var(--blue)}
+.mtag.doc{background:var(--orange-pale);color:#b8481c}
+.mtag.gen{background:rgba(21,25,29,.06);color:var(--muted)}
+.mtag.oth{background:#ece8df;color:var(--muted)}
+.mail-date{font-family:var(--mono);font-size:8px;color:var(--faint);text-align:right;white-space:nowrap}
+.mail-row[open]{background:rgba(255,255,255,.38)}
+.mail-row[open] .mail-need{-webkit-line-clamp:unset;display:block}
+.mail-detail{padding:0 2px 15px 38px}
+.mail-detail .md-row{display:grid;grid-template-columns:62px 1fr;gap:11px;font-size:10.5px;line-height:1.7;padding:4px 0}
+.mail-detail .md-k{font-family:var(--mono);font-size:8px;letter-spacing:.05em;color:var(--faint);text-transform:uppercase;padding-top:2px}
+.mail-detail .md-v{color:var(--ink-2)}
+.mail-detail .md-v em{font-style:normal;color:var(--muted)}
+.mail-detail .from{font-family:var(--mono);font-size:9px;color:var(--muted)}
+.mail-empty{padding:28px 0;color:var(--muted);font-size:12px;text-align:center}
+.email-footnote{font-size:10px;line-height:1.7;color:var(--muted);padding-top:11px;border-top:1px solid var(--line);margin-top:2px}
+
+/* ============ review ============ */
+.review-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.fix-list{display:flex;flex-direction:column;gap:10px}
+.fix{padding:17px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);display:flex;gap:13px;align-items:flex-start}
+.fix .fi{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--green-pale);color:var(--green);font-size:12px;font-weight:700}
+.fix h4{margin:0 0 3px;font-size:12.5px;font-weight:680;letter-spacing:-.01em}
+.fix p{margin:0;font-size:10.5px;line-height:1.72;color:var(--muted)}
+.fix p b{color:var(--ink);font-weight:650}
+.problem-card{padding:25px 26px 20px}
+.problem-card h3{font-size:17px;letter-spacing:-.02em;margin:0 0 16px;font-weight:690}
+.problem{display:grid;grid-template-columns:31px 1fr;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.problem:first-of-type{border-top:0;padding-top:0}
+.problem .pi{font-family:var(--mono);font-size:10px;color:var(--orange);padding-top:2px}
+.problem h4{margin:0 0 4px;font-size:12.5px;font-weight:680}
+.problem p{margin:0;font-size:10.5px;color:var(--muted);line-height:1.75}
+.problem p b{color:var(--ink-2);font-weight:650}
+.verdict-band{margin-top:16px;display:flex;justify-content:space-between;gap:18px;align-items:center;padding:19px 22px;border-radius:16px;background:var(--ink);color:var(--cream);font-size:13px;line-height:1.65}
+.verdict-band b{color:#fff;font-weight:650}
+.verdict-band span{font-family:var(--mono);font-size:9px;color:#94a2b1;letter-spacing:.05em;white-space:nowrap}
+
+/* ============ plan ============ */
+.plan-intro{font-size:12.5px;line-height:1.8;color:var(--muted);max-width:730px;margin:-12px 0 22px}
+.plan-intro b{color:var(--ink);font-weight:650}
+.sim-grid{display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);gap:16px;align-items:stretch}
+.sim-inputs{padding:24px 25px 20px}
+.sim-inputs h3,.sim-output h3{font-size:16px;font-weight:680;letter-spacing:-.02em;margin:0 0 3px}
+.sim-sub{font-size:10.5px;line-height:1.68;color:var(--muted);margin:0 0 18px}
+.slider-row{margin-bottom:19px}
+.slider-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.slider-top label{font-size:11.5px;font-weight:600;color:var(--ink-2)}
+.slider-top output{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--blue);letter-spacing:-.01em}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:20px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(90deg,var(--blue) 0 var(--fill,50%),rgba(21,25,29,.11) var(--fill,50%) 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--blue);margin-top:-6px;box-shadow:0 3px 9px rgba(21,94,239,.25)}
+input[type=range]::-moz-range-track{height:4px;box-sizing:border-box;border-radius:99px;background:rgba(21,25,29,.11)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.slider-hint{font-size:9px;color:var(--faint);margin-top:4px;font-family:var(--mono);letter-spacing:.01em}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-top:14px;border-top:1px solid var(--line);align-items:center}
+.presets .plabel{font-family:var(--mono);font-size:8px;color:var(--faint);letter-spacing:.08em;margin-right:3px}
+.preset{border:1px solid var(--line);background:transparent;border-radius:99px;font-family:var(--mono);font-size:9px;padding:5px 10px;color:var(--muted);transition:all .18s}
+.preset:hover{border-color:var(--ink);color:var(--ink)}
+.preset.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sim-output{position:relative;overflow:hidden;padding:24px 25px 20px;background:var(--dark);color:var(--cream);border-color:transparent}
+.sim-output::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 320px at 100% 0%,rgba(21,94,239,.34),transparent 68%);pointer-events:none}
+.sim-output > *{position:relative;z-index:1}
+.sim-output h3{color:#f2eee5}
+.sim-output .sim-sub{color:#909dac}
+.sim-out-label{font-family:var(--mono);font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:#8393a5;margin-top:29px}
+.sim-out-value{font-size:clamp(43px,5.3vw,68px);font-weight:750;letter-spacing:-.06em;line-height:1.05;color:#fff;margin:6px 0 6px;font-variant-numeric:tabular-nums}
+.sim-out-value small{font-family:var(--mono);font-size:13px;font-weight:500;color:#aab7c5;letter-spacing:.02em;margin-right:5px}
+.sim-growth{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.sim-growth .big{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:-.01em}
+.sim-growth .up{color:#8ef0c8}.sim-growth .down{color:#ffad90}
+.sim-growth .cmp{font-size:10px;color:#8e9baa}
+.sim-bar{height:11px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;display:flex;margin-top:27px}
+.sim-bar i{display:block;height:100%;transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.sim-bar .seg-a{background:#8ab1ff}.sim-bar .seg-b{background:#ff9a6d}.sim-bar .seg-c{background:#d6c8ff}
+.sim-legend{display:flex;flex-wrap:wrap;gap:7px 17px;margin-top:11px;font-size:10px;color:#9ba8b6}
+.sim-legend span{display:inline-flex;align-items:center;gap:6px}
+.sim-legend i{display:inline-block;width:7px;height:7px;border-radius:2px}
+.sim-legend b{font-family:var(--mono);font-weight:500;color:#e8edf2}
+.sim-formula{border-top:1px solid rgba(255,255,255,.13);margin-top:18px;padding-top:13px;font-family:var(--mono);font-size:8.5px;line-height:1.8;color:#8795a5}
+.sim-formula b{color:#c5ced8;font-weight:500}
+.sim-warning{font-size:9.5px;line-height:1.65;color:#909dac;margin-top:12px}
+.sim-warning strong{color:#ffc9b4;font-weight:500}
+.battle-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:29px 0 12px}
+.battle-head h3{font-size:19px;letter-spacing:-.025em;margin:0;font-weight:690}
+.battle-head span{font-family:var(--mono);font-size:9px;color:var(--muted)}
+.battle-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.battle{padding:19px 19px 17px;border-radius:18px;grid-column:span 2;min-height:176px}
+.battle:nth-child(4),.battle:nth-child(5){grid-column:span 3}
+.battle .b-top{display:flex;justify-content:space-between;align-items:flex-start;gap:9px}
+.battle .b-num{font-family:var(--mono);font-size:10px;color:var(--blue);letter-spacing:.05em}
+.battle .b-arrow{font-family:var(--mono);font-size:8px;color:var(--faint);letter-spacing:.06em}
+.battle h4{font-size:14px;margin:12px 0 7px;line-height:1.4;letter-spacing:-.015em;font-weight:680}
+.battle p{font-size:10.5px;line-height:1.75;color:var(--muted);margin:0}
+.battle p b{color:var(--ink);font-weight:650}
+.battle .b-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px;padding-top:11px;border-top:1px solid var(--line)}
+.ask-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:28px 0 12px}
+.ask-head h3{font-size:19px;letter-spacing:-.025em;margin:0;font-weight:690}
+.ask-head span{font-family:var(--mono);font-size:9px;color:var(--muted)}
+.level-card{margin-top:0;padding:22px 24px 20px;border-radius:20px;border:1px solid var(--line);background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:16px;align-items:stretch}
+.level-side{display:flex;flex-direction:column;min-width:0}
+.level-side.current{padding:5px 3px}
+.level-side.target{background:linear-gradient(150deg,#fff8f3,#f6efe5);border:1px solid #f2decf;border-radius:16px;padding:15px 17px;margin:-5px -7px -5px 0}
+.level-k{font-family:var(--mono);font-size:8px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.level-badge{display:flex;align-items:baseline;gap:8px;font-family:var(--mono);font-size:38px;font-weight:750;letter-spacing:-.04em;color:var(--ink);line-height:1.05;margin:9px 0 5px}
+.level-badge small{font-family:var(--sans);font-size:10px;letter-spacing:.02em;color:var(--muted);font-weight:500}
+.level-target .level-badge{color:#c64b1d}
+.level-role{font-size:15px;font-weight:700;letter-spacing:-.02em;margin-bottom:7px}
+.level-side p{font-size:10.8px;line-height:1.75;color:var(--muted);margin:0}
+.level-side p b{color:var(--ink);font-weight:650}
+.level-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-family:var(--mono);font-size:7.5px;color:var(--muted);letter-spacing:.02em;text-align:center}
+.level-arrow span{font-size:25px;color:var(--orange);line-height:1}
+.level-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:12px}
+.level-proof .lp{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:rgba(255,255,255,.4)}
+.level-proof .lp-k{font-family:var(--mono);font-size:7.5px;letter-spacing:.05em;color:var(--blue);margin-bottom:5px;text-transform:uppercase}
+.level-proof .lp p{font-size:10.5px;line-height:1.65;color:var(--muted);margin:0}
+.level-proof .lp b{color:var(--ink);font-weight:650}
+.level-foot{font-size:9px;line-height:1.7;color:var(--faint);margin-top:11px}
+.ask-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ask{padding:20px 20px 17px;border-radius:17px;background:linear-gradient(160deg,#fffaf5,#fff0e7);border:1px solid rgba(239,100,46,.25)}
+.ask .ask-k{font-family:var(--mono);font-size:8.5px;letter-spacing:.09em;color:#b8481c;text-transform:uppercase}
+.ask h4{font-size:14px;margin:10px 0 6px;font-weight:680;letter-spacing:-.015em}
+.ask p{font-size:10.5px;line-height:1.75;color:var(--muted);margin:0}
+.ask p b{color:var(--ink);font-weight:650}
+
+/* ============ notes ============ */
+.notes-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px}
+.note-block h3{font-size:13px;margin:0 0 11px;font-weight:680}
+.note-block ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.note-block li{position:relative;padding-left:15px;font-size:10.5px;line-height:1.8;color:var(--muted)}
+.note-block li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--blue);opacity:.65}
+.note-block li b{color:var(--ink-2);font-weight:650}
+.src-box{padding:17px 18px;border:1px solid var(--line);border-radius:15px;background:rgba(249,247,241,.5)}
+.src-box .src-line{display:flex;justify-content:space-between;gap:20px;padding:7px 0;border-bottom:1px solid var(--line-2);font-size:10.5px;line-height:1.65}
+.src-box .src-line:last-child{border-bottom:0}
+.src-box .src-line span:last-child{font-family:var(--mono);font-size:8.5px;color:var(--faint);white-space:nowrap;text-align:right}
+.pagefoot{margin-left:218px;padding:34px 54px 38px;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;text-transform:uppercase}
+.pagefoot .foot-brand{display:flex;align-items:center;gap:9px}
+.pagefoot .foot-brand i{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.pagefoot a{text-decoration:none;color:var(--muted)}
+
+/* ============ source board ============ */
+.source-quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.src-entry{padding:20px 19px 17px;border-radius:19px;display:flex;flex-direction:column;min-height:315px;position:relative;overflow:hidden;border-top:3px solid var(--ch,var(--blue))}
+.src-entry::after{content:"";position:absolute;right:-35px;top:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,var(--ch,var(--blue)) 0%,transparent 70%);opacity:.08;pointer-events:none}
+.se-top{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:1}
+.se-name{font-family:var(--mono);font-size:8.7px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);display:flex;align-items:center;gap:6px;font-weight:600}
+.se-dot{width:6px;height:6px;border-radius:2px;background:var(--ch,var(--blue));flex:0 0 auto}
+.se-big{font-size:43px;line-height:.95;letter-spacing:-.05em;font-weight:760;margin-top:18px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.se-big small{font-size:11px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:4px}
+.se-sub{font-size:10.5px;line-height:1.6;color:var(--muted);margin-top:7px}
+.se-metrics{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.se-metrics > div{padding:10px 8px 9px 0}
+.se-metrics > div + div{border-left:1px solid var(--line);padding-left:11px}
+.se-metrics b{display:block;font-family:var(--mono);font-size:16px;font-weight:600;line-height:1.2;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.se-metrics span{display:block;font-size:9.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.se-spot{margin-top:13px;padding:10px 11px;border-radius:10px;background:var(--blue-pale);border:1px solid rgba(21,94,239,.16)}
+.se-spot > span{display:block;font-family:var(--mono);font-size:7.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--blue);margin-bottom:3px}
+.se-spot strong{display:block;font-size:17px;line-height:1.25;letter-spacing:-.02em;color:var(--ink)}
+.se-spot strong small{font-family:var(--mono);font-size:8px;font-weight:400;color:var(--muted);margin-left:4px;letter-spacing:.01em}
+.se-spot em{display:block;font-style:normal;font-size:9.5px;line-height:1.55;color:var(--ink-2);margin-top:3px}
+.se-note{font-size:10.5px;line-height:1.7;color:var(--muted);margin-top:13px}
+.se-note b{color:var(--ink-2);font-weight:600}
+.se-foot{font-size:9.5px;line-height:1.65;color:var(--muted);margin-top:auto;padding-top:11px;border-top:1px dashed var(--line)}
+.source-referral{display:flex;align-items:center;gap:14px;margin-top:12px;padding:13px 18px;border-radius:14px;background:rgba(21,25,29,.045);border:1px solid var(--line)}
+.sr-label{font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);white-space:nowrap}
+.sr-body{font-size:11px;line-height:1.65;color:var(--muted);flex:1}
+.sr-body strong{color:var(--ink);font-weight:650}
+.sr-tag{font-family:var(--mono);font-size:8px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 8px;white-space:nowrap}
+
+/* ============ intlvac lead spotlight ============ */
+.lead-spot{margin-top:16px;padding:14px 15px 12px;border-radius:14px;background:linear-gradient(135deg,#eef4ff,#e6eeff);border:1px solid rgba(21,94,239,.2)}
+.ls-kicker{font-family:var(--mono);font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.ls-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;font-size:21px;font-weight:720;letter-spacing:-.03em;line-height:1.2}
+.ls-name small{font-family:var(--mono);font-size:8px;font-weight:400;letter-spacing:.01em;color:var(--muted)}
+.ls-name .pill{margin-left:auto}
+.lead-spot p{font-size:10.5px;line-height:1.72;color:var(--ink-2);margin:5px 0 0}
+.lead-spot p b{font-weight:650}
+.lead-spot .ls-emails{font-family:var(--mono);font-size:8px;color:var(--muted);margin-top:6px;letter-spacing:.01em}
+.token-line{margin-top:16px;padding:14px 15px 12px;border-radius:14px;background:var(--ink);color:var(--cream);position:relative;overflow:hidden}
+.token-line::after{content:"";position:absolute;right:-28px;top:-38px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(239,100,46,.48),transparent 70%);pointer-events:none}
+.token-line > *{position:relative;z-index:1}
+.tl-k{font-family:var(--mono);font-size:7.5px;letter-spacing:.07em;text-transform:uppercase;color:#ffb591}
+.tl-v{font-size:34px;line-height:1.1;letter-spacing:-.045em;font-weight:760;color:#fff;margin-top:4px}
+.tl-v small{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.02em;color:#aab6c3;margin-left:3px}
+.tl-sub{font-size:9.5px;line-height:1.65;color:#b6c2cf;margin-top:3px}
+
+/* ============ personal growth ============ */
+.growth-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.growth-card{padding:23px 22px 19px;display:flex;flex-direction:column;min-height:268px;position:relative;overflow:hidden}
+.growth-card::after{content:"";position:absolute;right:-48px;top:-55px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,var(--gc,var(--blue)) 0%,transparent 70%);opacity:.08;pointer-events:none}
+.g-top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
+.g-no{font-family:var(--mono);font-size:10px;color:var(--gc,var(--blue));letter-spacing:.04em}
+.g-tag{font-family:var(--mono);font-size:8px;letter-spacing:.07em;color:var(--muted);text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:4px 8px}
+.growth-card h3{font-size:21px;line-height:1.35;letter-spacing:-.03em;margin:18px 0 8px;font-weight:700;position:relative;z-index:1}
+.growth-card p{font-size:11.5px;line-height:1.8;color:var(--muted);margin:0;position:relative;z-index:1}
+.growth-card p b{color:var(--ink-2);font-weight:650}
+.g-proof{margin-top:auto;padding-top:15px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.g-proof b{font-family:var(--mono);font-size:15px;color:var(--ink);font-weight:600}
+.g-proof i{width:3px;height:3px;border-radius:50%;background:var(--faint);display:inline-block}
+.growth-bottom{display:grid;grid-template-columns:1fr;gap:13px;margin-top:13px;align-items:stretch}
+.growth-quote{margin:0;padding:26px 27px 23px;border-radius:22px;background:var(--ink);color:var(--cream);position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:245px}
+.growth-quote::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 260px at 100% 0%,rgba(21,94,239,.32),transparent 70%);pointer-events:none}
+.growth-quote > *{position:relative;z-index:1}
+.gq-mark{font-family:var(--serif);font-size:82px;line-height:.52;color:var(--blue-2);opacity:.7}
+.growth-quote p{font-family:var(--serif);font-size:23px;line-height:1.55;letter-spacing:-.02em;margin:9px 0 0;color:#f1ece0}
+.growth-quote footer{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:#8f9daa;margin-top:auto;padding-top:20px;text-transform:uppercase}
+.okr-card{padding:22px 24px 13px}
+.okr-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:4px}
+.okr-head h3{font-size:17px;letter-spacing:-.025em;margin:0;font-weight:690}
+.okr-head span{font-family:var(--mono);font-size:8px;color:var(--muted);white-space:nowrap}
+.okr-row{display:grid;grid-template-columns:72px 1fr;gap:11px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.okr-k{font-family:var(--mono);font-size:8.5px;color:var(--blue);letter-spacing:.02em;padding-top:3px;white-space:nowrap}
+.okr-v{font-size:11px;line-height:1.7;color:var(--ink-2)}
+.okr-v b{font-weight:650;color:var(--ink)}
+.okr-v em{font-style:normal;color:var(--muted);font-size:10px}
+.growth-gap{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:15px;font-size:10.5px;color:var(--muted)}
+.growth-gap > span:first-child{font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-right:4px}
+.growth-gap > span:not(:first-child){border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-family:var(--mono);font-size:8.5px;color:var(--ink-2)}
+.growth-journey{margin-top:14px;padding:20px 22px 18px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.gj-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:16px}
+.gj-k{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.gj-title{font-size:18px;line-height:1.25;letter-spacing:-.025em;font-weight:680;margin-top:4px}
+.gj-sub{font-size:10px;color:var(--muted);line-height:1.6;text-align:right}
+.gj-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;gap:0}
+.gj-track:before{content:"";position:absolute;left:7px;right:7px;top:8px;height:1px;background:linear-gradient(90deg,#155eef,#0b7a5a 48%,#ef642e);opacity:.55}
+.gj-step{position:relative;padding:0 14px 0 0}
+.gj-step + .gj-step{padding-left:17px;border-left:1px solid var(--line)}
+.gj-dot{width:17px;height:17px;border-radius:50%;border:3px solid var(--blue);background:var(--card);position:relative;z-index:1;margin-bottom:11px}
+.gj-step:nth-child(2) .gj-dot{border-color:#177d7a}
+.gj-step:nth-child(3) .gj-dot{border-color:#0b7a5a}
+.gj-step:nth-child(4) .gj-dot{border-color:#b27a2f}
+.gj-step:nth-child(5) .gj-dot{border-color:#ef642e}
+.gj-month{font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;color:var(--muted)}
+.gj-stage{font-size:17px;font-weight:750;letter-spacing:-.02em;margin:3px 0 4px}
+.gj-substage{font-size:10.5px;font-weight:650;color:var(--ink-2);margin-bottom:5px}
+.gj-step p{font-size:10px;line-height:1.7;color:var(--muted);margin:0}
+.gj-focus{display:inline-block;margin-top:9px;font-family:var(--mono);font-size:7.5px;letter-spacing:.02em;color:var(--ink-2);border:1px solid var(--line);border-radius:99px;padding:3px 7px;background:rgba(255,255,255,.5);line-height:1.5}
+.translation-corner{display:flex;align-items:flex-start;gap:24px;margin-top:17px;padding:15px 20px;border:1px dashed var(--line);border-radius:16px;background:rgba(251,249,244,.45)}
+.tc-main{flex:0 0 210px}
+.tc-k{font-family:var(--mono);font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.tc-big{font-size:32px;line-height:1;letter-spacing:-.04em;font-weight:750;font-variant-numeric:tabular-nums}
+.tc-big small{font-size:11px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:4px}
+.tc-label{font-size:10.5px;line-height:1.6;color:var(--ink-2);margin-top:5px}
+.tc-detail{font-size:10px;line-height:1.75;color:var(--muted);border-left:1px solid var(--line);padding-left:20px}
+.tc-detail b{color:var(--ink-2);font-weight:600}
+
+/* ============ quarter roadmap ============ */
+.roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--line);margin-top:15px}
+.q-card{padding:18px 18px 16px;background:var(--card)}
+.q-k{font-family:var(--mono);font-size:9px;letter-spacing:.09em;color:var(--blue);text-transform:uppercase}
+.q-card h4{font-size:13px;margin:8px 0 7px;letter-spacing:-.015em;font-weight:680}
+.q-card p{font-size:10.5px;line-height:1.75;color:var(--muted);margin:0}
+.q-card p b{color:var(--ink-2);font-weight:650}
+.q-card .q-kpi{display:inline-block;font-family:var(--mono);font-size:8px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 7px;margin-top:11px}
+
+/* ============ responsive ============ */
+@media (max-width:1180px){
+  .rail{width:186px;padding:24px 16px 20px}
+  .rail nav a{font-size:11.5px;padding:9px 0 9px 10px}
+  .shell{margin-left:186px;padding:0 34px}
+  .hero{margin:0 -34px 36px;padding:44px 34px 32px}
+  .hero-main{gap:10px}
+  .hero .year{font-size:clamp(120px,14vw,190px)}
+  .hero-orbit{width:min(100%,390px)}
+  .hero-stat{padding-right:14px}
+  .hero-stat + .hero-stat{padding-left:14px}
+  .battle-grid{grid-template-columns:repeat(2,1fr)}
+  .battle,.battle:nth-child(4),.battle:nth-child(5){grid-column:auto}
+  .pagefoot{margin-left:186px;padding:28px 34px 32px}
+  .brief-grid{grid-template-columns:repeat(2,1fr)}
+  .source-quad{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .rail{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:100;align-items:center;justify-content:space-between;background:rgba(241,237,228,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:11px 18px}
+  .mobilebar .mb-brand{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.12em}
+  .mobilebar .brand-box{width:28px;height:28px;font-size:11px;border-radius:8px}
+  .mobilebar button{border:1px solid var(--line);background:transparent;border-radius:99px;font-family:var(--mono);font-size:8px;padding:6px 10px;color:var(--muted)}
+  .shell{margin-left:0;padding:0 20px}
+  .hero{margin:0 -20px 30px;padding:34px 20px 24px;border-radius:0 0 24px 24px}
+  .hero-top{margin-bottom:34px}
+  .hero-main{grid-template-columns:1fr}
+  .hero .year{font-size:clamp(110px,22vw,170px)}
+  .hero-orbit{width:min(68vw,330px);margin:8px auto 0}
+  .hero-stats{grid-template-columns:1fr 1fr;margin-top:28px}
+  .hero-stat{padding:17px 14px 12px 0;border-bottom:1px solid var(--dark-line)}
+  .hero-stat + .hero-stat{border-left:0;padding-left:0}
+  .hero-stat:nth-child(even){padding-left:16px;border-left:1px solid var(--dark-line)}
+  .hero-scroll{margin-top:15px}
+  .chapter{padding:58px 0 15px;margin-top:28px}
+  .chapter-head{grid-template-columns:1fr;gap:15px;margin-bottom:24px}
+  .lead{max-width:none}
+  .brief-grid{grid-template-columns:1fr 1fr}
+  .thesis{grid-template-columns:1fr;border-top:0;margin-top:25px}
+  .thesis-item{padding:17px 0!important;border-left:0!important;border-top:1px solid var(--line)}
+  .money-top,.cust-grid,.funnel-grid,.platform-grid,.review-grid,.sim-grid,.notes-grid,.deal-grid{grid-template-columns:1fr}
+  .level-card{grid-template-columns:1fr}
+  .level-arrow{flex-direction:row;justify-content:flex-start;padding:3px 0}
+  .level-arrow span{transform:rotate(90deg)}
+  .level-side.target{margin:0;padding:15px 16px}
+  .level-proof{grid-template-columns:1fr}
+  .deal-head{align-items:flex-start;flex-direction:column;gap:7px}
+  .cash-grid{grid-template-columns:1fr}
+  .battle-grid,.ask-grid{grid-template-columns:1fr}
+  .bridge-card{grid-template-columns:1fr;gap:14px;text-align:left}
+  .bridge-side.right{text-align:left}
+  .bridge-mid{text-align:left;min-width:0}
+  .mail-row summary{grid-template-columns:22px 1fr auto;gap:5px 8px}
+  .mail-co{grid-column:2}
+  .mail-need{grid-column:2 / 4;grid-row:2}
+  .mail-tags{grid-column:3;grid-row:1}
+  .mail-date{grid-column:3;grid-row:1;align-self:start}
+  .mail-tags{display:none}
+  .mail-detail{padding-left:30px}
+  .pagefoot{margin-left:0;padding:26px 20px 30px;flex-direction:column;align-items:flex-start;gap:12px}
+  .search-wrap{margin-left:0;flex:1 1 100%;margin-top:4px}
+  .source-quad,.growth-grid,.growth-bottom{grid-template-columns:1fr}
+  .growth-card{min-height:auto}
+  .growth-journey{padding:18px 16px 16px}
+  .gj-head{flex-direction:column;align-items:flex-start;gap:5px}
+  .gj-sub{text-align:left}
+  .gj-track{grid-template-columns:1fr}
+  .gj-track:before{left:8px;right:auto;top:8px;bottom:8px;width:1px;height:auto;background:linear-gradient(180deg,#155eef,#0b7a5a 50%,#ef642e)}
+  .gj-step{padding:0 0 20px 28px!important;border-left:0!important}
+  .gj-step:last-child{padding-bottom:0!important}
+  .gj-dot{position:absolute;left:0;top:1px;margin:0}
+  .source-referral{align-items:flex-start;flex-wrap:wrap}
+  .sr-body{flex-basis:100%;order:3}
+  .translation-corner{flex-direction:column;gap:11px}
+  .tc-main{flex-basis:auto}
+  .tc-detail{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:9px}
+}
+@media (max-width:560px){
+  .brief-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .hero-owner{display:none}
+  .source-top{gap:8px}
+  .source-big,.ent-number .actual{font-size:56px}
+  .funnel-big .fb-n{font-size:62px}
+  .metric-row{grid-template-columns:1fr 1fr}
+  .metric-cell:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .metric-cell:nth-child(4){border-top:1px solid var(--line)}
+  .donut-wrap{gap:14px}
+  .donut{width:112px;height:112px}
+  .plat-stats{grid-template-columns:1fr 1fr}
+  .plat-stat:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .chart-card,.conc-card,.funnel-card,.platform-card,.email-explorer,.sim-inputs,.sim-output{padding:19px 17px 16px}
+  .bars{height:250px}
+  .bar-col .bar-sub{display:none}
+  .hero-cta{gap:7px}
+  .roadmap{grid-template-columns:1fr}
+  .se-big{font-size:39px}
+  .growth-quote p{font-size:20px}
+  .okr-row{grid-template-columns:64px 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+}
+@media print{
+  .rail,.mobilebar,.progress,.hero-cta,.toggle-group,.presets,.filter-btn,.search-wrap,.hero-scroll{display:none!important}
+  .shell,.pagefoot{margin-left:0;padding:0 20px}
+  .hero{margin:0 -20px 24px;padding:30px 20px 24px;border-radius:0}
+  .chapter{padding:34px 0 10px;break-inside:avoid}
+  .pagefoot{padding:20px}
+  .js .reveal{opacity:1!important;transform:none!important}
+  .mail-list{max-height:none;overflow:visible}
+  body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card,.kpi-tile,.cash-card,.fix,.ask,.battle,.source-card,.src-entry,.growth-card,.okr-card,.q-card{break-inside:avoid}
+  .hero{background:#0d1218!important}
+  details{display:block}
+}
+</style>
+</head>
+<body class="js">
+<a class="skip" href="#brief">跳到汇报正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<aside class="rail" aria-label="章节导航">
+  <a class="rail-brand" href="#top" aria-label="云姆 2026 年度复盘封面">
+    <span class="brand-box">YM</span>
+    <span><strong>YUNMU</strong><small>2026 / YEAR IN REVIEW</small></span>
+  </a>
+  <nav id="toc">
+    <a href="#top" class="active"><span class="n">00</span><span>封面</span></a>
+    <a href="#brief"><span class="n">01</span><span>一页结论</span></a>
+    <a href="#money"><span class="n">02</span><span>钱从哪来</span></a>
+    <a href="#customers"><span class="n">03</span><span>客户来源</span></a>
+    <a href="#channels"><span class="n">04</span><span>渠道有效度</span></a>
+    <a href="#review"><span class="n">05</span><span>复盘与修正</span></a>
+    <a href="#growth"><span class="n">06</span><span>个人成长</span></a>
+    <a href="#plan"><span class="n">07</span><span>2027 年度规划</span></a>
+    <a href="#notes"><span class="n">08</span><span>口径与备注</span></a>
+  </nav>
+  <div class="rail-foot">
+    数据快照<br><strong>2026.12.21</strong><br>
+    <span>INTERNAL · EDDIE LI</span>
+    <span class="private">internal only</span>
+  </div>
+</aside>
+<div class="mobilebar">
+  <div class="mb-brand"><span class="brand-box">YM</span>YUNMU / 2026</div>
+  <button type="button" onclick="window.print()">打印 / PDF</button>
+</div>
+
+<main class="shell" id="main">
+
+<!-- ============ COVER ============ -->
+<header class="hero" id="top">
+  <div class="hero-top">
+    <div class="hero-kicker">Shanghai Yunmu · International Trade · Annual Review</div>
+    <div class="hero-owner">Prepared for <b>Eddie Li</b><br>Shanghai Yunmu Information Technology Co., Ltd.</div>
+  </div>
+  <div class="hero-main">
+    <div class="hero-copy">
+      <div class="hero-overline">YUNMU / 2026 / 经营复盘</div>
+      <h1>
+        <span class="year">2026</span>
+        <span class="title-line">年度经营复盘</span>
+      </h1>
+      <p class="hero-lede">从平台询盘、开发信，到合同、回款与客户资产——<br>一份可以被追问、也可以被验证的年度答卷。<strong>数字先说结论，故事再讲原因。</strong></p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#brief">开始看结论 <span class="arrow">↓</span></a>
+        <a class="btn btn-ghost" href="#plan">直接看 2027 年度规划 <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="hero-orbit" aria-hidden="true">
+      <svg class="orbit-svg" viewBox="0 0 500 500" role="presentation">
+        <defs>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7ba5ff"/><stop offset=".55" stop-color="#1d55c9"/><stop offset="1" stop-color="#0b225b"/>
+          </linearGradient>
+          <linearGradient id="ringWarm" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#ff9a69"/><stop offset="1" stop-color="#ef642e"/>
+          </linearGradient>
+          <path id="orbitTextPath" d="M 250,250 m -214,0 a 214,214 0 1,1 428,0 a 214,214 0 1,1 -428,0"/>
+        </defs>
+        <circle cx="250" cy="250" r="231" fill="none" stroke="rgba(255,255,255,.11)" stroke-width="1"/>
+        <circle cx="250" cy="250" r="213" fill="none" stroke="url(#ringGrad)" stroke-width="1.2" stroke-dasharray="2 7"/>
+        <circle cx="250" cy="250" r="181" fill="none" stroke="rgba(255,255,255,.17)" stroke-width="1"/>
+        <g class="orbit-spin">
+          <circle cx="250" cy="250" r="165" fill="none" stroke="rgba(255,255,255,.19)" stroke-width="1.4" stroke-dasharray="120 370" stroke-linecap="round"/>
+          <circle cx="250" cy="250" r="165" fill="none" stroke="url(#ringWarm)" stroke-width="2.2" stroke-dasharray="22 420" stroke-linecap="round"/>
+          <circle cx="250" cy="250" r="194" fill="none" stroke="rgba(123,165,255,.45)" stroke-width="1" stroke-dasharray="1 14"/>
+          <circle cx="250" cy="250" r="153" fill="none" stroke="rgba(255,255,255,.15)" stroke-width=".8"/>
+        </g>
+        <text><textPath href="#orbitTextPath" startOffset="4%">YUNMU INTERNATIONAL · 2026 YEAR IN REVIEW · 11 CONTRACTS · 10 CUSTOMERS · </textPath></text>
+        <g fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1">
+          <path d="M250 44v16M250 440v16M44 250h16M440 250h16"/>
+        </g>
+        <circle cx="250" cy="69" r="3.5" fill="#8ab4ff"/>
+        <circle cx="438" cy="286" r="3.5" fill="#ffa57c"/>
+        <circle cx="87" cy="382" r="3" fill="#d2c0ff"/>
+      </svg>
+      <div class="orbit-core">
+        <span class="core-year">26</span>
+        <span class="core-sub">YUNMU / REVIEW</span>
+      </div>
+      <div class="orbit-chip c1"><i></i>11 份业务合同</div>
+      <div class="orbit-chip c2 orange"><i></i>77.6% · 最大客户</div>
+      <div class="orbit-chip c3"><i></i>4 个来源 · 开发 / 官网 / MIC / 阿里</div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="s-label">USD 外贸合同额</div>
+      <div class="s-value">USD <span data-count="18368.75" data-decimals="2">18,368.75</span></div>
+      <div class="s-sub">10 份外贸合同 · 9 位海外客户</div>
+    </div>
+    <div class="hero-stat">
+      <div class="s-label">已到账</div>
+      <div class="s-value">USD <span data-count="18116.75" data-decimals="2">18,116.75</span></div>
+      <div class="s-sub">三笔到款已计入 · 到账率 98.6%</div>
+    </div>
+    <div class="hero-stat">
+      <div class="s-label">业务合同</div>
+      <div class="s-value"><span data-count="11" data-decimals="0">11</span><small>份</small></div>
+      <div class="s-sub">10 外贸 + 1 内贸 · HGS 测试单剔除</div>
+    </div>
+    <div class="hero-stat">
+      <div class="s-label">四源客户 / 可核数量</div>
+      <div class="s-value"><span data-count="63" data-decimals="0">63</span><small> / </small><span data-count="20" data-decimals="0">20</span><small> / </small><span data-count="17" data-decimals="0">17</span><small> / </small><span data-count="8" data-decimals="0">8</span></div>
+      <div class="s-sub">阿里 / MIC / 官网新客 / 邮件开发；已归因成交7位</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span><span class="dot"></span>Scroll for the one-page answer</span>
+    <span>Data snapshot · 2026.12.21 · 复核 16:28</span>
+  </div>
+</header>
+
+<!-- ============ 01 BRIEF ============ -->
+<section class="chapter" id="brief">
+  <div class="chapter-head reveal">
+    <div>
+      <p class="eyebrow">01 / The one-page answer</p>
+      <h2>如果只看一屏：<br><em>四个数字，两句话。</em></h2>
+    </div>
+    <p class="lead">真正的 2026 盘子比平台后台大得多：<strong>11 份业务合同、10 位客户、USD 18,116.75 已到账</strong>。但成绩高度集中在一个人、一笔邮件开发大单上——这不是一个可以安心复制的结构。</p>
+  </div>
+
+  <div class="brief-grid reveal d1">
+    <article class="card kpi-tile blue">
+      <div class="k-index">01 / 主盘</div>
+      <div>
+        <div class="k-label">USD 外贸合同额</div>
+        <div class="k-value">$<span data-count="18368.75" data-decimals="2">18,368.75</span></div>
+        <div class="k-foot">10 份外贸合同 · 9 位海外客户<br>另有 <b>EUR 609</b>、外贸 <b>CNY 1,000</b>；内贸 <b>CNY 2,768</b> 单列</div>
+      </div>
+    </article>
+    <article class="card kpi-tile">
+      <div class="k-index">02 / 质量</div>
+      <div>
+        <div class="k-label">USD 实际到账率</div>
+        <div class="k-value"><span data-count="98.6" data-decimals="1">98.6</span><span class="unit">%</span></div>
+        <div class="k-foot">已到账 <b>USD 18,116.75</b><br>三笔到款 <b>USD 2,716</b> 已按到账计入收入</div>
+      </div>
+    </article>
+    <article class="card kpi-tile orange">
+      <div class="k-index">03 / 风险</div>
+      <div>
+        <div class="k-label">最大客户 / USD 合同占比</div>
+        <div class="k-value"><span data-count="77.6" data-decimals="1">77.6</span><span class="unit">%</span></div>
+        <div class="k-foot"><b>Thomas Engstedt · USD 14,264</b><br>邮件开发；前两大占 83.8%</div>
+      </div>
+    </article>
+    <article class="card kpi-tile dark">
+      <div class="k-index">04 / 未来</div>
+      <div>
+        <div class="k-label">2027 目标 · 重点客户</div>
+        <div class="k-value"><span data-count="20">20</span><span class="unit">家</span></div>
+        <div class="k-foot">存量 + Intlvac + VACNOVA + Top5<br><b>2027</b> 重点客户计划；详见 07</div>
+      </div>
+    </article>
+  </div>
+
+  <div class="thesis reveal d2">
+    <div class="thesis-item">
+      <div class="t-index">01 / 结构</div>
+      <h3>一单定全年，是今年最亮也最危险的数字。</h3>
+      <p>Thomas 的 <b>USD 14,264</b> 等于 USD 合同额的 <b>77.6%</b>，来自邮件开发；去掉他，其余 7 笔 USD 合同合计只有 <b>USD 4,104.75</b>。大客户依赖仍在，邮件开发还没有形成可复制的第二单。</p>
+    </div>
+    <div class="thesis-item">
+      <div class="t-index">02 / 杠杆</div>
+      <h3>2027 的杠杆，不在再烧一次 1,945 封开发信。</h3>
+      <p>1,945 封换来 7 家回复（0.86%）；开发信主线相关 AI 会话累计消耗 <b>2.99B tokens</b>（≈154 万/封、≈4.28 亿/家回复）。把已报价客户转成订单，比继续堆量更现实。</p>
+    </div>
+  </div>
+
+  <div class="mini-map reveal d3" aria-label="快速跳转">
+    <a href="#money">02 钱从哪来 ↓</a>
+    <a href="#customers">03 客户来源 ↓</a>
+    <a href="#channels">04 渠道有效度 ↓</a>
+    <a href="#growth">06 个人成长 ↓</a>
+    <a href="#plan">07 2027 规划 ↓</a>
+  </div>
+</section>
+
+<!-- ============ 02 MONEY ============ -->
+<section class="chapter" id="money">
+  <div class="chapter-head reveal">
+    <div>
+      <p class="eyebrow">02 / Revenue, cash &amp; concentration</p>
+      <h2>一年 11 份合同，<br><em>一单占了 77.6%。</em></h2>
+    </div>
+    <p class="lead">外贸合同 <strong>USD 18,368.75 + EUR 609 + CNY 1,000</strong>，另内贸 CNY 2,768。业务口径不含 HGS 测试单 USD 100。<strong>没有成本 / 毛利数据</strong>，本页只讲合同额与到账，不讲利润。</p>
+  </div>
+
+  <div class="money-top reveal d1">
+    <article class="card chart-card">
+      <div class="card-topline">
+        <span><b>USD 合同额 · 按月</b> <span style="margin-left:8px">单位：USD</span></span>
+        <div class="toggle-group" role="group" aria-label="切换是否包含 Thomas">
+          <button type="button" class="active" data-include="1" aria-pressed="true">含 Thomas</button>
+          <button type="button" data-include="0" aria-pressed="false">剔除 Thomas</button>
+        </div>
+      </div>
+      <div class="bars-wrap">
+        <div class="bars" id="bars" aria-label="2026年 USD 合同额月度柱状图" role="img"></div>
+        <div class="chart-note" id="chartNote"></div>
+      </div>
+    </article>
+
+    <article class="card conc-card">
+      <div class="conc-head">
+        <div class="card-topline"><b>客户集中度</b></div>
+        <span class="pill orange"><span class="dot"></span>Top1 风险</span>
+      </div>
+      <div class="conc-big">77.6<small>% USD 合同额</small></div>
+      <div class="conc-sub">最大客户 Thomas Engstedt = USD 14,264。前两大 = 83.8%。去掉 Thomas，其余 7 笔 USD 合同合计仅 USD 4,104.75。</div>
+      <div class="conc-list" id="concList" aria-label="USD合同额客户排行"></div>
+      <div class="conc-foot"><b style="color:var(--ink)">托马斯来源：邮件开发。</b> 已发出 / 已完成，到款 USD 14,214（到款面额 USD 14,264；差 USD 50 待财务确认）。<br><span style="font-family:var(--mono);font-size:8.5px;color:var(--faint)">仅统计 USD 合同；不含 EUR / CNY。</span></div>
+    </article>
+  </div>
+
+  <div class="deal-head reveal d2">
+    <div>
+      <div class="smallcaps">Deal mix / 成交客户买什么</div>
+      <div class="dh-title">钱主要来自阀门：USD 15,257，占 83.1%。</div>
+    </div>
+    <div style="font-size:10.5px;color:var(--muted);text-align:right;line-height:1.6">10 位成交客户 / 11 份业务合同<br><span style="font-family:var(--mono);font-size:8px;color:var(--faint)">按最终合同金额 · 原币列示</span></div>
+  </div>
+
+  <div class="deal-grid reveal d2">
+    <article class="card deal-mix-card">
+      <div class="card-topline"><b>USD 18,368.75 · 产品族</b><span>按最终合同金额</span></div>
+      <div class="deal-big">83.1%<small>USD 合同额来自阀门及阀件 · USD 15,257</small></div>
+      <div class="deal-bars">
+        <div><div class="dbar-head"><span>真空阀门及阀件</span><b>USD 15,257 · 83.1%</b></div><div class="dbar-track"><i style="width:83.1%;background:#ef642e"></i></div></div>
+        <div><div class="dbar-head"><span>真空波纹管</span><b>USD 1,137 · 6.2%</b></div><div class="dbar-track"><i style="width:6.2%;background:#155eef"></i></div></div>
+        <div><div class="dbar-head"><span>非标管件 / 定制件</span><b>USD 1,025 · 5.6%</b></div><div class="dbar-track"><i style="width:5.6%;background:#0b7a5a"></i></div></div>
+        <div><div class="dbar-head"><span>卡箍 / 密封 / 定位环</span><b>USD 949.75 · 5.2%</b></div><div class="dbar-track"><i style="width:5.2%;background:#7c5ce5"></i></div></div>
+      </div>
+      <div class="deal-mix-note">阀门里：Thomas 的 2 台 ISO 气动插板阀 = <b>USD 14,264</b>；Napak 带波纹管气动角阀 = <b>USD 993</b>。<br>Theion <b>EUR 609</b> 为阀/管件/视窗/馈通/油雾过滤器混合包，未计入 USD 占比。<br>其余 CNY：Sagacity 灭菌锅 1,000；内贸丹阳 2,768（产品待补）。</div>
+    </article>
+
+    <article class="card deal-table-card">
+      <div class="card-topline"><b>10 位成交客户 · 产品兴趣 × 金额</b><span>合同 / 发票 / 最终报价</span></div>
+      <div class="table-scroll">
+        <table class="data deal-table">
+          <thead><tr><th>客户 / 国家</th><th>成交产品（感兴趣）</th><th>产品族</th><th style="text-align:right">合同金额</th></tr></thead>
+          <tbody>
+            <tr><td class="cust">Thomas Engstedt<small>瑞典 · Nanovac AB</small></td><td class="prod">ISO 气动插板阀 ISO320 ×1、ISO400 ×1（SS304）<small>产品 10,601 + 运费 3,663；占 USD 合同 77.6%</small></td><td><span class="catpill cat-valve">真空阀门</span></td><td class="num">USD 14,264</td></tr>
+            <tr><td class="cust">Mr Lim K S<small>新加坡</small></td><td class="prod">真空波纹管：Bellow 大 ×1、小 ×1<small>报价产品 1,137 + 运费 43；最终合同 1,137</small></td><td><span class="catpill cat-bellows">真空波纹管</span></td><td class="num">USD 1,137</td></tr>
+            <tr><td class="cust">Napak Phattharasupree<small>泰国</small></td><td class="prod">带波纹管气动角阀 AVBC-CR150-P2（CF 法兰）<small>报价 894；最终合同 993</small></td><td><span class="catpill cat-valve">真空阀门</span></td><td class="num">USD 993</td></tr>
+            <tr><td class="cust">Johnny<small>美国 · Runnery Systems（疑似）</small></td><td class="prod">定制件：tube + clamp + flange×2 + tube（1 套）<small>产品 616 + 运费 172</small></td><td><span class="catpill cat-custom">非标定制</span></td><td class="num">USD 788</td></tr>
+            <tr><td class="cust">wyi sunggil<small>韩国 · TTASKO</small></td><td class="prod">KF100 定位环三件套（带滤网）×20<small>发票产品 640；最终合同 667.52</small></td><td><span class="catpill cat-clamp">卡箍 / 密封</span></td><td class="num">USD 667.52</td></tr>
+            <tr><td class="cust">Theion GmbH<small>德国 · Hadi Attaran</small></td><td class="prod">2-pin 馈通 KF40、KF40 视窗、KF25 球阀/放气阀/十字/接头、O-ring/卡箍、RV12/E2M18 油雾过滤器 ×2 等<small>产品 494 + 运费 115；EUR 合同</small></td><td><span class="catpill cat-valve">阀门 / 混合配件</span></td><td class="num">EUR 609</td></tr>
+            <tr><td class="cust">prasad MH<small>印度 · PUNARVI INDUSTRIES</small></td><td class="prod">KF25 卡箍 ×50、KF16 卡箍 ×50<small>另报 300 只网孔定位环 USD 3,090 未成交；最终合同 282.23</small></td><td><span class="catpill cat-clamp">卡箍 / 密封</span></td><td class="num">USD 282.23</td></tr>
+            <tr><td class="cust">Satoru Hashimoto<small>日本 · MEIJO NANO CARBON</small></td><td class="prod">定制 KF40 直角弯头 ×1；定制 KF63/NW63 真空三通焊接管 ×1<small>2 单：USD 70 + 167（复购）</small></td><td><span class="catpill cat-custom">非标定制</span></td><td class="num">USD 237</td></tr>
+            <tr><td class="cust">Sagacity General Trading LLC<small>阿联酋</small></td><td class="prod">实验室高压灭菌锅 LHS-24A · 24L ×1<small>PO SGT-4582；CNY 待收</small></td><td><span class="catpill cat-other">整机</span></td><td class="num">CNY 1,000</td></tr>
+            <tr><td class="cust">丹阳市飞轮气体阀门有限公司<small>内贸 · 中国</small></td><td class="prod">内贸合同；合同目录未见产品附件，待补<small>已收清；内贸单列</small></td><td><span class="catpill cat-other">内贸</span></td><td class="num">CNY 2,768</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="section-foot">产品族按主产品归类，金额取最终合同额（含运费/条款差异，原币）。例如：托马斯 2 台插板阀，产品 10,601 + 运费 3,663；泰国报价 894 → 合同 993；韩国发票 640 → 合同 667.52。印度曾报 300 只网孔定位环 USD 3,090，未成交。内贸丹阳产品待补。</div>
+    </article>
+  </div>
+
+  <div class="cash-head reveal d2">
+    <div>
+      <div class="smallcaps">Cash &amp; currencies / 已到账与待收</div>
+      <div style="font-size:18px;font-weight:680;letter-spacing:-.02em;margin-top:4px">合同是承诺，到账才是结果。</div>
+    </div>
+    <div class="cash-statuses">
+      <span class="pill blue"><span class="dot"></span>已发出 / 完成 9</span>
+      <span class="pill orange"><span class="dot"></span>确认待发 2</span>
+      <span class="pill"><span class="dot"></span>测试（剔除）1</span>
+    </div>
+  </div>
+  <div class="cash-grid reveal d2">
+    <article class="card cash-card usd">
+      <div class="c-code"><span>USD</span><span class="pill green">最高占比</span></div>
+      <div class="c-main">$<span data-count="18116.75" data-decimals="2">18,116.75</span><small>已到账</small></div>
+      <div class="c-line"><span>合同 <b>18,368.75</b></span><span>到账率 <b>98.6%</b></span><span>差 <b>252</b></span></div>
+      <div class="c-note">三笔款 Johnny 616、Mr Lim 1,107、Napak 993（实际到账 USD 2,716）已计入；差额含 Johnny 尾款 172 + 到账差 80（Thomas 50、Mr Lim 30，待财务确认）。</div>
+    </article>
+    <article class="card cash-card eur">
+      <div class="c-code"><span>EUR</span><span class="pill green">已收清</span></div>
+      <div class="c-main">€<span data-count="609" data-decimals="0">609</span><small>已到账</small></div>
+      <div class="c-line"><span>合同 <b>609.00</b></span><span>到账率 <b>100%</b></span><span>差 <b>0</b></span></div>
+      <div class="c-note">Theion GmbH（德国） · 1 份合同 · 已出运完成、已到账；到款日 2026-10-23。</div>
+    </article>
+    <article class="card cash-card cny">
+      <div class="c-code"><span>CNY</span><span class="pill orange">有 1 笔待收</span></div>
+      <div class="c-main">¥<span data-count="2768" data-decimals="0">2,768</span><small>已到账</small></div>
+      <div class="c-line"><span>合同 <b>3,768</b></span><span>到账率 <b>73.5%</b></span><span>未收 <b>1,000</b></span></div>
+      <div class="c-note">已到账是内贸丹阳飞轮 CNY 2,768；外贸 Sagacity（阿联酋）CNY 1,000 尚未见收款登记。</div>
+    </article>
+  </div>
+
+  <details class="drawer reveal d3">
+    <summary><span>展开合同明细 / 11 份业务合同 + 1 条测试单</span><span class="sum-meta">恩特系统 · 最终录入 <span class="plus">+</span></span></summary>
+    <div class="table-scroll" id="contractsTable"></div>
+  </details>
+</section>
+
+<!-- ============ 03 CUSTOMERS ============ -->
+<section class="chapter" id="customers">
+  <div class="chapter-head reveal">
+    <div>
+      <p class="eyebrow">03 / Where customers come from</p>
+      <h2>客户从哪来：<br><em>四个入口，四本账。</em></h2>
+    </div>
+    <p class="lead">按核对后的口径：<strong>阿里 63 位客户会话、MIC 20 位 TM 会话、官网直接 RFQ 22 封（17 位新客户）、开发信 7 家回复</strong>；Thomas 已归<strong>邮件开发</strong>（1 位，USD 14,264）。<strong>邮件开发合计 25 位</strong> = 17 位官网新客 + 7 家开发信回复 + Thomas 1 位。四个入口不能相加。</p>
+  </div>
+
+  <div class="source-quad reveal d1">
+    <article class="card src-entry" style="--ch:#155eef">
+      <div class="se-top">
+        <span class="se-name"><i class="se-dot"></i>邮件开发 · 主动开发信</span>
+        <span class="pill blue">邮件开发</span>
+      </div>
+      <div class="se-big"><span data-count="8">8</span><small>位邮件开发客户</small></div>
+      <div class="se-sub">1,945 封 → 1,889 独立邮箱 · 7 家回复（0.86%）+ Thomas 1 位</div>
+      <div class="se-metrics">
+        <div><b>1</b><span>位 · 实际成交（Thomas）</span></div>
+        <div><b>7</b><span>跟进中*</span></div>
+      </div>
+      <div class="se-spot"><span>开发信来源 · 最大潜在客户</span><strong>Intlvac <small>加拿大</small></strong><em>负责人 / 工程师已通过企业微信与邮箱直接往来</em></div>
+      <div class="se-foot">Intlvac 尚未形成合同，列入 2027；<b>Thomas 已成交（USD 14,264）归邮件开发</b>。</div>
+    </article>
+
+    <article class="card src-entry" style="--ch:#0b7a5a">
+      <div class="se-top">
+        <span class="se-name"><i class="se-dot"></i>邮件开发 · 公司官网直接 RFQ</span>
+        <span class="pill green">官网 RFQ</span>
+      </div>
+      <div class="se-big"><span data-count="22">22</span><small>封官网直接 RFQ</small></div>
+      <div class="se-sub">17 位新客户（20 封，含 3 封重复）；另 1 位老客户 + 1 封 DHL</div>
+      <div class="se-metrics">
+        <div><b>0</b><span>实际成交</span></div>
+        <div><b>17</b><span>跟进中*</span></div>
+      </div>
+      <div class="se-note"><b>14</b> 家明确规格 / RFQ（均已报价）· <b>3</b> 家泛泛；这是一条官网直接来函通道，<b>不是“有回复”客户</b>。</div>
+      <div class="se-foot">来源：公司官网直接 RFQ（企业微信“免提醒邮件(22)”）；不含 12/21 VACNOVA 的开发信回复。</div>
+    </article>
+
+    <article class="card src-entry" style="--ch:#ef642e">
+      <div class="se-top">
+        <span class="se-name"><i class="se-dot"></i>中国制造网 MIC</span>
+        <span class="pill orange">中国制造</span>
+      </div>
+      <div class="se-big"><span data-count="20">20</span><small>位 TM 会话（核对后）</small></div>
+      <div class="se-sub">TradeMessenger 当前聊天 · 客户管理快照 25 位另列</div>
+      <div class="se-metrics">
+        <div><b>0</b><span>实际成交</span></div>
+        <div><b>20</b><span>跟进中*</span></div>
+      </div>
+      <div class="se-note">客户管理旧快照 25 位（来源字段 TM12 / 询盘7 / RFQ6）不是 TradeMessenger 全量；Evelyn、Ayush 等不在 25 位里。平台在线订单 0。</div>
+      <div class="se-foot">按你核对的 20 位 TM 会话；客户管理 25 位是另一本账。</div>
+    </article>
+
+    <article class="card src-entry" style="--ch:#7c5ce5">
+      <div class="se-top">
+        <span class="se-name"><i class="se-dot"></i>阿里巴巴国际站</span>
+        <span class="pill">阿里</span>
+      </div>
+      <div class="se-big"><span data-count="63">63</span><small>位客户会话（8/12 起）</small></div>
+      <div class="se-sub">接待中心全量联系人 · 已下单客户标签 6 位</div>
+      <div class="se-metrics">
+        <div><b data-count="6">6</b><span>位 · 实际成交</span></div>
+        <div><b>57*</b><span>跟进中 / 未成交</span></div>
+      </div>
+      <div class="se-note">平台订单列表：6 笔 / USD 2,795.75 / 5 位买家；与聊天标签“已下单客户”6 位有差异（含 Hadi/Theion、Runnery→Johnny）。</div>
+      <div class="se-foot">5 份业务合同只在恩特：Theion、Thomas、Mr Lim、Sagacity、丹阳飞轮。</div>
+    </article>
+  </div>
+
+  <div class="source-referral reveal d2">
+    <div class="sr-label">邮件开发 / 合并口径</div>
+    <div class="sr-body"><strong>25 位客户</strong> = 公司官网直接 RFQ 17 位新客户 + 开发信回复 7 家 + Thomas 1 位（USD 14,264）。其中成交 <strong>1 位</strong>（Thomas）；<strong>22 封</strong>官网直接 RFQ 已计入邮件开发，不再另列“熟人推荐”。</div>
+    <div class="sr-tag">EMAIL DEVELOPMENT</div>
+  </div>
+
+  <div class="callout reveal d2" style="margin-top:12px">
+    <span class="ci">i</span>
+    <div><b>核对后的口径：</b>阿里 <b>63</b> 位接待中心客户会话（8/12 至今；其中“已下单客户”6 位；“询盘人数 7”仅 9–11 月报表）；MIC <b>20</b> 位 TradeMessenger TM 会话（客户管理快照 25 位是另一本账）；官网 <b>22</b> 封直接 RFQ（<b>17</b> 位新客户）；开发信 <b>7</b> 家回复。Thomas 1 位（USD 14,264）按业务口径归<strong>邮件开发</strong>；<strong>邮件开发合计 25 位</strong> = 17 位官网新客 + 7 家回复 + Thomas。带 * 的“跟进中”= 客户 − 已成交，不等于 CRM 活跃跟进数。<b>四源不可相加</b>；客户档案来源字段空缺 3 位（Johnny、Mr Lim、Sagacity），内贸 1 位。<br><b>官网 22 封是公司官网直接 RFQ（17 位新客户），不是“有回复”客户；今天上午 09:57 的意大利 VACNOVA（info@vacnova.eu）是开发信线程的自动回复，不属于官网直接 RFQ。</b></div>
+  </div>
+
+  <div class="source-referral reveal d2" style="border-color:rgba(21,94,239,.22);background:rgba(232,239,255,.55)">
+    <div class="sr-label" style="color:var(--blue)">今日新增 / 12-21 09:57</div>
+    <div class="sr-body"><strong>VACNOVA（意大利 · Verona）</strong> 自动回复 <span style="font-family:var(--mono);font-size:9px">info@vacnova.eu</span>：主题仍为“Quotation Request for Turbo Pump &amp; Rotary pump with accessories”。属<b>开发信线索</b>，不属于官网直接 RFQ；尚未人工回复，待跟进。</div>
+    <div class="sr-tag">AUTO ACK</div>
+  </div>
+
+  <div class="battle-head reveal">
+    <h3>底表：MIC 客户管理快照 25 位 &amp; 恩特 10 位客户档案</h3>
+    <span>DETAIL / RECONCILIATION</span>
+  </div>
+
+  <div class="cust-grid reveal d1">
+    <article class="card source-card">
+      <div class="source-top">
+        <div class="card-topline"><b>中国制造网 MIC</b></div>
+        <span class="pill blue"><span class="dot"></span>来往客户</span>
+      </div>
+      <div class="source-big"><span data-count="25">25</span><small>位</small></div>
+      <div class="source-title">客户管理快照 · 去重来往客户</div>
+      <div class="source-sub">25 位（来源字段 TM12 / 询盘7 / RFQ6）。这是客户管理名单，<b>不等于</b> TradeMessenger 当前 20 位 TM 会话。首次往来 2026-07-31～12-17。</div>
+      <div class="donut-wrap">
+        <div class="donut"><div class="donut-center"><span><b>25</b>来往客户</span></div></div>
+        <div class="source-legend">
+          <div class="legend-row"><span><i></i>TM 咨询</span><b>12 · 48%</b></div>
+          <div class="legend-row rfq"><span><i></i>RFQ</span><b>6 · 24%</b></div>
+          <div class="legend-row inq"><span><i></i>询盘</span><b>7 · 28%</b></div>
+        </div>
+      </div>
+      <div class="spark" id="micSpark" aria-hidden="true"></div>
+      <div class="spark-labels"><span>7月</span><span>8月</span><span>9月</span><span>10月</span><span>11月</span><span>12月</span></div>
+      <div class="source-foot"><span>首次往来月份</span><span>7→12 月：1 / 1 / 4 / 9 / 8 / 2</span></div>
+    </article>
+
+    <article class="card source-card">
+      <div class="source-top">
+        <div class="card-topline"><b>恩特系统 ENT</b></div>
+        <span class="pill green"><span class="dot"></span>客户档案</span>
+      </div>
+      <div class="ent-number"><span class="actual"><span data-count="10">10</span></span><span class="ghost">/ 11 条档案</span></div>
+      <div class="source-title">实际客户档案 · 非测试</div>
+      <div class="source-sub">客户档案管理共 11 条，其中 HGS VIRTUAL TEST CUSTOMER 测试客户 1 条，实际客户 10 位；含 halildeniz（暂未见合同），不含内贸丹阳飞轮。</div>
+      <div class="src-bars">
+        <div class="src-bar-row"><span>阿里巴巴</span><div class="src-bar-track"><i style="width:60%"></i></div><b>6</b></div>
+        <div class="src-bar-row hot"><span>邮件开发*</span><div class="src-bar-track"><i style="width:10%"></i></div><b>1</b></div>
+        <div class="src-bar-row"><span>未填</span><div class="src-bar-track"><i style="width:30%"></i></div><b>3</b></div>
+      </div>
+      <div class="ent-meta">
+        <div class="m-box"><div class="m-label">客户类型</div><div class="m-val">正式 7 <small>· 代理 1 · 未填 2</small></div></div>
+        <div class="m-box"><div class="m-label">客户标签</div><div class="m-val">3 <small>条已标记</small></div></div>
+      </div>
+      <div class="tags-line">
+        <span class="pill orange">prasad · 产品不满意客户</span>
+        <span class="pill blue">Satoru · 二次下单</span>
+        <span class="pill green">wyi · 正向反馈</span>
+      </div>
+      <div class="source-foot"><span>* Thomas 原档案填熟人推荐，按业务口径改邮件开发</span><span>阿里巴巴 6 · 邮件开发 1 · 空缺 3</span></div>
+    </article>
+  </div>
+
+  <div class="bridge-card reveal d2" aria-label="MIC与恩特客户匹配">
+    <div class="bridge-side">
+      <div class="bs-num">25</div>
+      <div class="bs-label">MIC 来往客户</div>
+      <div class="bs-sub">客户管理快照 25 位（TM12 / 询盘7 / RFQ6）；TradeMessenger 当前 20 位会话。两者不是一张表。</div>
+    </div>
+    <div class="bridge-mid">
+      <div class="line"></div>
+      <div class="match">按姓名可对应<strong>1 位（疑似）</strong><span class="match-sub">Lim KS → Mr Lim K S<br>MIC：TM · 首次 10/12 · 恩特合同 USD 1,137<br><em style="color:#ffbb9e;font-style:normal">不是 25→10 的转化漏斗，口径不同</em></span></div>
+    </div>
+    <div class="bridge-side right">
+      <div class="bs-num">10</div>
+      <div class="bs-label">恩特实际客户档案</div>
+      <div class="bs-sub">7 位正式 + 1 位代理合作 + 2 位未填类型；含 1 位尚未见合同（halildeniz）。不含内贸客户丹阳飞轮。</div>
+    </div>
+  </div>
+
+  <details class="drawer cust-details reveal d3">
+    <summary><span>展开：MIC 客户管理快照 25 位 &amp; 恩特 10 位客户档案</span><span class="sum-meta">看名单与来源 <span class="plus">+</span></span></summary>
+    <div style="padding:3px 0 16px">
+      <div class="smallcaps" style="margin:10px 0 2px">MIC 来往客户 · 来源</div>
+      <div class="chip-cloud" id="micChips"></div>
+      <div class="smallcaps" style="margin:12px 0 2px">恩特客户档案 · 客户来源 / 标签</div>
+      <div class="chip-cloud" id="entChips"></div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ 04 CHANNELS ============ -->
+<section class="chapter" id="channels">
+  <div class="chapter-head reveal">
+    <div>
+      <p class="eyebrow">04 / Channel effectiveness</p>
+      <h2>冷邮件是漏斗，<br><em>回复是唯一结果。</em></h2>
+    </div>
+    <p class="lead">1,945 封开发信 → 7 家真实回复（0.86%）；先看漏斗，再算 token，再看 2027 的取舍。</p>
+  </div>
+
+  <div class="funnel-grid reveal d1">
+    <article class="card funnel-card">
+      <div class="funnel-kicker">
+        <div class="card-topline"><b>群发开发信</b> · 2026-11-17～12-21</div>
+        <span class="pill">截至 12/1 回复统计</span>
+      </div>
+      <div class="funnel-big"><span class="fb-n">1,945</span><span class="fb-unit">封成功发送</span></div>
+      <p class="funnel-desc">覆盖 <b>1,889 个独立邮箱</b>（重复发送 56 次）。11 月 868 封、12 月 1,073 封、4 封日期缺失。<br>39 个发信记录文件的 SENT 行；失败 / 未发 / 无结果不计。</p>
+      <div class="metric-row">
+        <div class="metric-cell"><div class="mc-num">7<small> 家</small></div><div class="mc-label">真实回复<br>严格 6 家</div></div>
+        <div class="metric-cell"><div class="mc-num">0.86<small>%</small></div><div class="mc-label">回复率（7/811）<br>严格 0.74%</div></div>
+        <div class="metric-cell"><div class="mc-num">1<small> 家</small></div><div class="mc-label">旧统计高意向<br>B&amp;T Service</div></div>
+        <div class="metric-cell"><div class="mc-num">3<small> 家</small></div><div class="mc-label">明确要目录<br>4 家含价格表</div></div>
+      </div>
+      <div class="funnel-note">旧统计：938 封 / 811 家收件人（截至 12/1）；5 家自动回复，KIER 为疑似自动回复。旧统计高意向 1 家（B&amp;T）= 0.12%；严格目录 3 家 = 0.37%。<br><b>12/1 后未全量重扫收件箱。</b></div>
+      <div class="token-line">
+        <div class="tl-k">开发信 / 客户开发主线 · AI 会话 token 消耗</div>
+        <div class="tl-v">2.99B<small>tokens</small></div>
+        <div class="tl-sub">≈ 154 万 tokens / 封 · ≈ 4.28 亿 tokens / 家回复<br>4 个相关长会话（10/26、11/11、11/19、12/1）合计 2,994,137,461 tokens，含 cache read；input+output 净额 27.1M。</div>
+      </div>
+      <div class="lead-spot">
+        <div class="ls-kicker">开发信来源 · 最大潜在客户</div>
+        <div class="ls-name">Intlvac <small>加拿大 · 真空 / 薄膜设备</small><span class="pill blue">2027 重点</span></div>
+        <p>负责人与工程师已通过 <b>企业微信 / 邮箱</b> 直接往来，已进入早期发信名单（<span class="ls-emails">dino@intlvac.com · sales@intlvac.com</span>）。<b>2026 尚未形成合同</b>，是开发信来源里体量最大的潜在客户。</p>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="platform-head reveal">
+    <h3>平台侧写：阿里是入口，MIC 是线索池</h3>
+    <span>ALIBABA.COM / MADE-IN-CHINA.COM · 2026 SNAPSHOT</span>
+  </div>
+  <div class="platform-grid reveal d1">
+    <article class="card platform-card">
+      <div class="platform-name">
+        <div class="pn"><span class="pd-dot"></span>阿里国际站</div>
+        <span class="pill green">平台订单 6 笔</span>
+      </div>
+      <div class="plat-stats">
+        <div class="plat-stat"><div class="ps-v">$2,795.75</div><div class="ps-l">平台订单金额<br>6 笔 / 5 位买家</div></div>
+        <div class="plat-stat"><div class="ps-v">$1,776</div><div class="ps-l">近 90 日实收<br>3 笔 · 支付转化 6%</div></div>
+        <div class="plat-stat"><div class="ps-v">1,025</div><div class="ps-l">9–11 月店铺访客<br>月均 342</div></div>
+      </div>
+      <div class="plat-bullets">
+        <div><span><b>5 笔金额完全对上恩特</b>；第 6 笔 Runnery Systems $616 疑似对应恩特 Johnny $788（需确认）。</span></div>
+        <div><span><b>Theion、Thomas、Mr Lim、Sagacity、丹阳飞轮</b> 5 份业务合同只在恩特；阿里平台只覆盖部分业务。</span></div>
+        <div><span>9–11 月：浏览 2,241、TM 咨询 82、询盘人数 7；近 30 天整体询盘转化率 0.92% vs 同行 1.17%，L1+ 1.99% vs 1.98%。</span></div>
+      </div>
+    </article>
+
+    <article class="card platform-card">
+      <div class="platform-name">
+        <div class="pn"><span class="pd-dot orange"></span>中国制造网 MIC</div>
+        <span class="pill orange">在线订单 0</span>
+      </div>
+      <div class="plat-stats">
+        <div class="plat-stat"><div class="ps-v">25</div><div class="ps-l">客户管理快照<br>TM 12 · 询盘 7 · RFQ 6</div></div>
+        <div class="plat-stat"><div class="ps-v">10 / 7 / 5 / 0</div><div class="ps-l">12 月首页快照<br>商机 / TM / 询盘 / 订单</div></div>
+        <div class="plat-stat"><div class="ps-v">66.67%</div><div class="ps-l">近 30 天及时回复率<br>vs 公司 82.61% / Top10 100%</div></div>
+      </div>
+      <div class="plat-bullets">
+        <div><span>平均回复 <b>8.49 小时</b>，公司 5.9h、行业 Top10 1.71h；待回复 0——没有积压，问题是 <b>首响速度</b>。</span></div>
+        <div><span>TradeMessenger 当前 <b>20 位 TM 会话</b>（与客户管理 25 位不是同一本账）；收件箱 8 封 / 7 位联系人；平台在线交易 0 笔、近 3 个月实收 USD 0.00；企业开户未完成。</span></div>
+        <div><span>数据罗盘对 Eddie 子账号 <b>403 无权限</b>；年度流量 / 趋势暂缺。</span></div>
+      </div>
+    </article>
+  </div>
+
+</section>
+
+<!-- ============ 05 REVIEW ============ -->
+<section class="chapter" id="review">
+  <div class="chapter-head reveal">
+    <div>
+      <p class="eyebrow">05 / What we learned</p>
+      <h2>先承认三件事，<br><em>再谈增长。</em></h2>
+    </div>
+    <p class="lead">有些是<strong>口径修正</strong>，有些是<strong>结构性问题</strong>。把已确认的写死，把还没解决的摆上桌，2027 才值得讨论。</p>
+  </div>
+
+  <div class="review-grid reveal d1">
+    <div class="fix-list">
+      <div class="fix"><div class="fi">✓</div><div><h4>三笔到款已计入收入</h4><p>Johnny 616、Mr Lim 1,107、Napak 993（实际到账 <b>USD 2,716</b>）已按到账计入；USD 已到账 <b>18,116.75</b>。内部认领/核销不影响本报告收入口径。</p></div></div>
+      <div class="fix"><div class="fi">✓</div><div><h4>Napak 已发出，不再按逾期风险</h4><p>负责人确认货物已发出。平台仍显示“待发货”是数据滞后，不再作为 2026 逾期风险；合同 / 应收状态待同步更新。</p></div></div>
+      <div class="fix"><div class="fi">✓</div><div><h4>年度主口径：恩特系统最终录入</h4><p>测试客户 HGS / USD 100 测试单剔除；阿里 6 笔 / USD 2,795.75 只作平台侧写；<b>5 份业务合同只在恩特</b>，不要再拿平台数当全年营收。</p></div></div>
+    </div>
+
+    <article class="card problem-card">
+      <h3>但还有 4 个真问题，2027 必须解决</h3>
+      <div class="problem"><div class="pi">01</div><div><h4>单客户依赖：77.6% / USD 14,264</h4><p>Thomas 来自邮件开发，已发出且已到账（实际 14,214）；<b>前两大占 83.8%</b>。去掉 Thomas，其余 7 笔 USD 合同仅 USD 4,104.75。<b>2027 若不复购，缺口是结构性的。</b></p></div></div>
+      <div class="problem"><div class="pi">02</div><div><h4>群发开发信：1,945 封 → 7 家回复</h4><p>回复率 0.86%（严格 0.74%），高意向仅 1 家；明确目录 3 家。12/1 后未全量重扫回复。<b>“量”已经足够大，问题在筛选、跟进与归因。</b></p></div></div>
+      <div class="problem"><div class="pi">03</div><div><h4>来源没有沉淀：三个入口，只有阿里和邮件开发进了档案字段</h4><p>恩特客户档案来源字段：<b>阿里 6 / 邮件开发 1（Thomas，原填熟人推荐）/ 空缺 3</b>；官网、开发信 1,889 个邮箱、MIC 客户管理 25 位/TM 会话 20 位，都没有完整写进来源字段。按姓名仅 Lim KS ≈ Mr Lim K S（疑似，USD 1,137）。<b>线索 → 建档 → 报价</b>的交接在漏。</p></div></div>
+      <div class="problem"><div class="pi">04</div><div><h4>体验与数据：prasad 不满意；字段仍缺</h4><p>prasad MH 标签“产品不满意客户”；客户来源空缺 3、最后联系空缺 4、类型空缺 2。MIC 首响 8.49h；<b>没有成本/毛利、没有 2025 同比</b>，暂时算不了利润和达成率。</p></div></div>
+    </article>
+  </div>
+
+  <div class="verdict-band reveal d2">
+    <div><b>一句话复盘：</b>2026 靠的是“邮件开发大单 + 官网高质量小单”，不是平台的规模；2027 要把 Thomas 的邮件开发路径做成可复制的方法，把已报价客户变成订单，把群发开发信从“堆量”变成“筛选 + 跟进”。</div>
+    <span>EDDIE LI / 2026.12.21</span>
+  </div>
+</section>
+
+<!-- ============ 06 GROWTH ============ -->
+<section class="chapter" id="growth">
+  <div class="chapter-head reveal">
+    <div>
+      <p class="eyebrow">06 / Personal growth</p>
+      <h2>业务是答卷，<br><em>成长是底气。</em></h2>
+    </div>
+    <p class="lead">2026 不只交出合同和回款，也完成了一次能力升级：<strong>从做单到看盘、从等询盘到建系统、从单点动作到可复用方法</strong>。这一章写给自己，也写给 2027。</p>
+  </div>
+
+  <div class="growth-grid reveal d1">
+    <article class="card growth-card" style="--gc:#155eef">
+      <div class="g-top"><span class="g-no">01 / 经营视角</span><span class="g-tag">从做单到看盘</span></div>
+      <h3>第一次，把整盘生意摊开看。</h3>
+      <p>把恩特、阿里、MIC、企业微信与 1,945 封发信放到同一张年度底表。开始用<b>口径、归因、现金流与集中度</b>看业务，而不是只追订单。</p>
+      <div class="g-proof"><b>3</b> 套系统 <i></i><b>4</b> 个来源 <i></i><b>1</b> 张年度底表</div>
+    </article>
+    <article class="card growth-card" style="--gc:#0b7a5a">
+      <div class="g-top"><span class="g-no">02 / 获客方法</span><span class="g-tag">从等询盘到建系统</span></div>
+      <h3>把“开发”拆成一套可复盘的流程。</h3>
+      <p>整理 ICP 画像、Google 搜索式库、多语言开发信、邮箱验证与客户分层；全年发出 <b>1,945 封、覆盖 1,889 个邮箱</b>。不是更勤快，而是更知道每一步在测什么。</p>
+      <div class="g-proof"><b>1,945</b> 封发信 <i></i><b>1,889</b> 独立邮箱 <i></i><b>4</b> 个来源口径</div>
+    </article>
+    <article class="card growth-card" style="--gc:#ef642e">
+      <div class="g-top"><span class="g-no">03 / 自我管理</span><span class="g-tag">从训练到业务</span></div>
+      <h3>目标拆解、复盘、抗压——把训练方法用到业务。</h3>
+      <p>我把训练里的目标拆解、复盘和状态管理，用在客户分层、报价复盘和长周期订单跟进；每周保持 <b>3 次训练</b>，让精力跟得上长期作战。</p>
+      <div class="g-proof"><b>3</b> 次/周 训练 <i></i><b>1</b> 套 复盘方法 <i></i><b>4</b> 个季度 连续执行</div>
+    </article>
+  </div>
+
+  <div class="growth-journey reveal d2">
+    <div class="gj-head">
+      <div>
+        <div class="gj-k">Growth timeline / 8–12 月</div>
+        <div class="gj-title">线形成长：每个月，往前一步。</div>
+      </div>
+      <div class="gj-sub">产品 / 单据基本功 → 接链条 → 扩市场 → 做标准 → 看复盘<br>每个阶段，只盯一个主要任务中心</div>
+    </div>
+    <div class="gj-track">
+      <div class="gj-step">
+        <div class="gj-dot"></div>
+        <div class="gj-month">08 月下旬</div>
+        <div class="gj-stage">入门</div>
+        <div class="gj-substage">先把单点做对</div>
+        <p>产品资料、工况表、工厂合同；直面客诉、包装谈判与关税议题。</p>
+        <div class="gj-focus">任务中心 · 产品 / 单据基本功</div>
+      </div>
+      <div class="gj-step">
+        <div class="gj-dot"></div>
+        <div class="gj-month">09 月</div>
+        <div class="gj-stage">接链条</div>
+        <div class="gj-substage">从单点到一条链</div>
+        <p>印度 / 土耳其 / 瑞典报价、PI、工厂合同；报关单与装箱单。</p>
+        <div class="gj-focus">任务中心 · 报价 → PI → 合同</div>
+      </div>
+      <div class="gj-step">
+        <div class="gj-dot"></div>
+        <div class="gj-month">10 月</div>
+        <div class="gj-stage">扩市场</div>
+        <div class="gj-substage">多国、多轮、多币种</div>
+        <p>德国、泰国、日本、美国等报价与 PI；产品样本与价格表补齐。</p>
+        <div class="gj-focus">任务中心 · 多国客户 / 多轮报价</div>
+      </div>
+      <div class="gj-step">
+        <div class="gj-dot"></div>
+        <div class="gj-month">11 月</div>
+        <div class="gj-stage">做标准</div>
+        <div class="gj-substage">把经验做成工具</div>
+        <p>单据生成与审核工具、成交 SOP；德国与瑞典完整报关闭环。</p>
+        <div class="gj-focus">任务中心 · 工具 / SOP / 闭环</div>
+      </div>
+      <div class="gj-step">
+        <div class="gj-dot"></div>
+        <div class="gj-month">12 月</div>
+        <div class="gj-stage">看复盘</div>
+        <div class="gj-substage">从做完到看盘</div>
+        <p>年度数据底表、237 份图纸翻译、客户来源核对与交互式复盘。</p>
+        <div class="gj-focus">任务中心 · 数据 / 来源 / 复盘</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="growth-bottom reveal d2">
+    <blockquote class="growth-quote">
+      <div class="gq-mark">“</div>
+      <p>2026 教我的，不是把每一封邮件发出去，而是把偶然跑出来的结果，拆成下一次可以复用的动作。</p>
+      <footer>EDDIE · 2026 个人复盘</footer>
+    </blockquote>
+  </div>
+
+  <div class="growth-gap reveal d3">
+    <span>2026 还欠的三块</span>
+    <span>成本 / 毛利 / 现金流</span>
+    <span>谈判 / 异议处理</span>
+    <span>项目节奏管理</span>
+  </div>
+
+  <div class="translation-corner reveal d3">
+    <div class="tc-main">
+      <div class="tc-k">ADDITIONAL WORK / 角落里的工作量</div>
+      <div class="tc-big">237<small>份</small></div>
+      <div class="tc-label">2026 年图纸翻译 · 按文件计、去重后 · 约 400 余页 · 29 批</div>
+    </div>
+    <div class="tc-detail">
+      <b>统计范围：</b>2026-10-26 至 2026-12-17（系统会话记录从 10-26 开始，之前月份未含在记录里）。<br>
+      多页 PDF 按 1 份计；例如法国百叶 42 份实为 155 页。若把 22 页加拿大《Booklet 2》按单张图页算（已译 21 页），则为 <b>257 张图页</b>。<br>
+      已剔除：同一图的不同版本、返工重做、同一文件的副本。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 PLAN ============ -->
+<section class="chapter" id="plan">
+  <div class="chapter-head reveal">
+    <div>
+      <p class="eyebrow">07 / 2027 annual plan</p>
+      <h2>2027：从“一单定全年”，<br><em>到三条增长曲线。</em></h2>
+    </div>
+    <p class="lead">目标不是拍脑袋，是假设的加总。下面的沙盘把 <strong>存量续购、Thomas 复购、新客首单</strong>拆开；拖动滑块，就能看到推算合同额与对 2026 的增长。<strong>示例参数，不是已批准目标。</strong></p>
+  </div>
+
+  <div class="plan-intro reveal"><b>2026 USD 合同额 18,368.75 里，Thomas 占 14,264。</b> 2027 的基准不应假设“他一定会再下同样一单”；所以把 Thomas 复购概率单独拉出来、默认只给 20%。如果他能复购，那是上行；如果不能，靠存量续购 + 新客也能活。</div>
+
+  <div class="sim-grid reveal d1">
+    <article class="card sim-inputs">
+      <h3>2027 目标沙盘 <span class="smallcaps" style="margin-left:8px">USD 合同额口径</span></h3>
+      <p class="sim-sub">拉动 4 个假设，右侧实时计算；基准默认值仅作讨论起点。</p>
+
+      <div class="slider-row">
+        <div class="slider-top"><label for="retention">存量客户续购率</label><output id="retentionOut">60%</output></div>
+        <input id="retention" type="range" min="0" max="100" step="5" value="60" aria-label="存量客户续购率">
+        <div class="slider-hint">除 Thomas 外的 7 笔 USD 合同 = USD 4,104.75；续购率作用于这个基数。</div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-top"><label for="thomasP">Thomas 复购概率</label><output id="thomasOut">20%</output></div>
+        <input id="thomasP" type="range" min="0" max="100" step="5" value="20" aria-label="Thomas 复购概率">
+        <div class="slider-hint">Thomas 2026 年 USD 14,264；20% = 期望 USD 2,852.80。</div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-top"><label for="newC">新成交客户数</label><output id="newCOut">8 家</output></div>
+        <input id="newC" type="range" min="0" max="20" step="1" value="8" aria-label="新成交客户数">
+        <div class="slider-hint">新客首单是增长假设，不是承诺；还要持续开发新客。</div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-top"><label for="avgFirst">新客平均首单金额</label><output id="avgFirstOut">USD 1,800</output></div>
+        <input id="avgFirst" type="range" min="500" max="3000" step="100" value="1800" aria-label="新客平均首单金额">
+        <div class="slider-hint">2026 USD 合同平均 USD 2,296；剔除 Thomas 后 USD 586。</div>
+      </div>
+
+      <div class="presets" role="group" aria-label="预设情景">
+        <span class="plabel">PRESETS</span>
+        <button type="button" class="preset" data-preset="low">保底</button>
+        <button type="button" class="preset active" data-preset="base">基准</button>
+        <button type="button" class="preset" data-preset="high">进取</button>
+      </div>
+    </article>
+
+    <article class="sim-output" aria-live="polite">
+      <h3>2027 推算合同额 <span class="smallcaps" style="color:#8493a4;margin-left:6px">仅 USD</span></h3>
+      <p class="sim-sub">未含 EUR / CNY 收入；未扣成本；不含尚未确认的 2027 目标。</p>
+      <div class="sim-out-label">MODELED 2027 CONTRACT VALUE</div>
+      <div class="sim-out-value"><small>USD</small><span id="planTotal">19,715.65</span></div>
+      <div class="sim-growth"><span class="big" id="planGrowth">+7.3%</span><span class="cmp">vs 2026 USD 合同额 <b style="color:#dfe7ee">18,368.75</b></span></div>
+      <div class="sim-bar" id="planBar"><i class="seg-a" id="segA"></i><i class="seg-b" id="segB"></i><i class="seg-c" id="segC"></i></div>
+      <div class="sim-legend">
+        <span><i style="background:#8ab1ff"></i>存量续购 <b id="legA">2,462.85</b></span>
+        <span><i style="background:#ff9a6d"></i>Thomas 复购 <b id="legB">2,852.80</b></span>
+        <span><i style="background:#d6c8ff"></i>新客首单 <b id="legC">14,400</b></span>
+      </div>
+      <div class="sim-formula"><b>公式</b> 4,104.75 × 续购率 + 14,264 × Thomas 复购 + 新客数 × 首单均价</div>
+      <div class="sim-warning"><strong>注意：</strong>这是收入目标讨论器，不是利润预测。没有成本 / 毛利 / 回款费用，不能用来承诺利润；EUR / CNY 收入另列。</div>
+    </article>
+  </div>
+
+  <div class="battle-head reveal">
+    <h3>2027 五场仗：每场只盯一个可验证的结果</h3>
+    <span>OWNER: EDDIE · REVIEW: MONTHLY</span>
+  </div>
+  <div class="battle-grid reveal d1">
+    <article class="card battle">
+      <div class="b-top"><span class="b-num">01 / 去集中化</span><span class="b-arrow">NOW → 2027</span></div>
+      <h4>把 Thomas 从“单点大单”变成可复制的邮件开发路径</h4>
+      <p>2026 Top1 占 USD 合同额 <b>77.6%</b>；2027 目标 <b>≤50%</b>（靠增量稀释，不靠减少 Thomas）。复盘 Thomas 的邮件开发路径，沉淀 ICP、联系人、首封与跟进动作；每单后仍主动要转介绍。开发信最大潜在客户 <b>Intlvac</b> 单列重点，Q1 至少推进到正式报价。</p>
+      <div class="b-meta"><span class="pill orange">Top1 ≤50%</span><span class="pill">邮件开发 SOP</span><span class="pill blue">Intlvac 重点</span></div>
+    </article>
+    <article class="card battle">
+      <div class="b-top"><span class="b-num">02 / 技术方案</span><span class="b-arrow">QUOTE → SPEC</span></div>
+      <h4>从报价单，走到“为什么选我们”</h4>
+      <p>下一阶段不是只会报价：选 <b>2–3 个重点客户</b>做完整工况诊断、选型与方案（参数 / 交期 / TCO / 风险），至少主导 <b>2 次技术交流</b>；<b>Intlvac、VACNOVA</b> 作为试点，把“技术能力”变成成交理由。</p>
+      <div class="b-meta"><span class="pill blue">2–3 份技术方案</span><span class="pill">2 次技术交流</span><span class="pill">Intlvac / VACNOVA</span></div>
+    </article>
+    <article class="card battle">
+      <div class="b-top"><span class="b-num">03 / MIC 首响</span><span class="b-arrow">8.49h → 2h</span></div>
+      <h4>把“没有积压”变成“两小时内首响”</h4>
+      <p>近 30 天及时回复率 <b>66.67%</b>（公司 82.61%、Top10 100%）；平均回复 <b>8.49h</b>（Top10 1.71h）；待回复 0。<b>先设提醒/值班，再谈话术。</b></p>
+      <div class="b-meta"><span class="pill green">及时率 ≥90%</span><span class="pill">平均 ≤2h</span></div>
+    </article>
+    <article class="card battle">
+      <div class="b-top"><span class="b-num">04 / 开发信</span><span class="b-arrow">VOLUME → YIELD</span></div>
+      <h4>停止无差别堆量，做分层二次跟进</h4>
+      <p>1,945 封 / 1,889 邮箱 → 7 家回复（0.86%）→ 1 家旧统计高意向。2027 目标回复率 <b>≥1.5%</b>、高意向 <b>≥5 家</b>；只保留场景匹配名单，2 周无回复不盲目重发。<b>Intlvac</b> 作为最大潜在客户，单独盯到报价 / 样品。</p>
+      <div class="b-meta"><span class="pill">回复率 ≥1.5%</span><span class="pill">高意向 ≥5 家</span><span class="pill blue">Intlvac 进报价</span></div>
+    </article>
+    <article class="card battle">
+      <div class="b-top"><span class="b-num">05 / 回款与数据</span><span class="b-arrow">MONTHLY CLOSE</span></div>
+      <h4>每月 5 日前：合同—到账—应收—平台四方对账</h4>
+      <p>三笔到款已入账、Napak 已发出；下一步把认领/核销、合同状态、平台状态同步。2027 设 <b>月度对账闭环</b>：每笔到款当月认领、每份合同状态当月更新。</p>
+      <div class="b-meta"><span class="pill">月结同步率 100%</span><span class="pill">逾期 0 天</span></div>
+    </article>
+  </div>
+
+  <div class="battle-head reveal">
+    <h3>2027 节奏：四个季度，四次确认</h3>
+    <span>Q1 → Q4 / REVIEW CADENCE</span>
+  </div>
+  <div class="roadmap reveal d1">
+    <article class="q-card">
+      <div class="q-k">Q1 / JAN–MAR</div>
+      <h4>先清存量</h4>
+      <p>已报价客户逐家跟进，不等新询盘；目录 / 技术资料安排发出；MIC 首响 ≤2h；建 Top10 转介绍清单；<b>Intlvac</b> 至少推进到正式报价 / 技术对接。</p>
+      <span class="q-kpi">Q1 checkpoint · 03/31</span>
+    </article>
+    <article class="q-card">
+      <div class="q-k">Q2 / APR–JUN</div>
+      <h4>拿到首批新单</h4>
+      <p><b>3–5 家</b>样品 / 首单；Intlvac 进入样机 / 评审；成本 / 毛利视图跑通；个人月度经营简报连续 3 次。</p>
+      <span class="q-kpi">Q2 checkpoint · 06/30</span>
+    </article>
+    <article class="q-card">
+      <div class="q-k">Q3 / JUL–SEP</div>
+      <h4>校准结构</h4>
+      <p>复盘 Top1 占比、新客数、客单价、回复率；调整渠道投入；清理客户来源字段；学习卡片 / 训练不断档。</p>
+      <span class="q-kpi">Q3 checkpoint · 09/30</span>
+    </article>
+    <article class="q-card">
+      <div class="q-k">Q4 / OCT–DEC</div>
+      <h4>收口，锁 2028</h4>
+      <p>年度对账（合同—到账—应收—平台）；锁 2028 管道与预算；完成年度个人成长复盘。</p>
+      <span class="q-kpi">Q4 checkpoint · 12/31</span>
+    </article>
+  </div>
+
+  <div class="battle-head reveal" style="margin-top:28px">
+    <h3>能力水位：同一水位，两条通道</h3>
+    <span>LEVEL REVIEW / NOT JUST A TITLE</span>
+  </div>
+
+  <div class="battle-head reveal" style="margin-top:18px">
+    <h3>通道 A · 外贸业务员：L2+ → L3</h3>
+    <span>GENERAL TRADE / CUSTOMER &amp; OPERATIONS</span>
+  </div>
+
+  <div class="level-card reveal d1">
+    <div class="level-side current">
+      <div class="level-k">当前 / 2026</div>
+      <div class="level-badge">L2+<small>外贸业务员</small></div>
+      <div class="level-role">能独立跑单，也能看数据；还不是能带客户池的高级业务员</div>
+      <p>11 份合同、USD 18,368.75；1,945 封开发信；8 类单据 + 237 份图纸翻译；能独立完成报价—PI—合同—回款，能核对客户来源与年度数据。<br><b>待补：邮件回复率 0.86%；新客首单未形成；Thomas 占 77.6%；成本 / 毛利与团队损益缺少证据。</b></p>
+    </div>
+    <div class="level-arrow"><span>→</span>下一阶段</div>
+    <div class="level-side target">
+      <div class="level-k">下一阶段 / 2027</div>
+      <div class="level-badge">L3<small>高级外贸业务员 / 主管</small></div>
+      <div class="level-role">从“独立做单”到“能经营客户池、带新人”</div>
+      <p><b>必须具备：</b>平台 / 邮件 / 社媒 / 展会获客 → 商务谈判与条款（FOB / CIF / L/C）→ 订单全流程与异常处理 → 20 家重点客户 / 复购 → 毛利 / 回款经营 → 带教与 SOP。<br><b>结果：</b>3–5 家样品/首单；1–2 家复购/转介绍；Top1 ≤50%；20 家重点客户；邮件回复率 ≥1.5%、高意向 ≥5 家。</p>
+    </div>
+  </div>
+
+  <div class="level-proof reveal d2">
+    <div class="lp"><div class="lp-k">Acquisition / 获客</div><p><b>1,945 → 7</b>（0.86%）已发生；2027 目标 <b>回复率 ≥1.5%</b>、高意向 <b>≥5 家</b>；少而准的名单 + 2 周跟进。</p></div>
+    <div class="lp"><div class="lp-k">Commercial / 商务与交付</div><p>独立做 <b>报价 / 条款 / 合同 / 回款</b>；8 类单据全流程；把“把单做对”升级为“把条款谈对、把风险看住”。</p></div>
+    <div class="lp"><div class="lp-k">Operating / 客户与经营</div><p><b>20 家重点客户</b>、<b>Top1 ≤50%</b>、每单毛利 / 月度复盘；<b>1 位新人 / 1 套 SOP</b>。</p></div>
+  </div>
+  <div class="level-foot">市场对标（上海，2026-12 招聘样本）：L2 外贸业务员 8–15K + 提成；L3 高级外贸业务员 / 主管 12–24K + 提成（部分年包 20–36 万）。</div>
+
+  <div class="battle-head reveal" style="margin-top:26px">
+    <h3>通道 B · 真空设备销售工程师：L2+ → L3</h3>
+    <span>VACUUM SALES ENGINEER / TECHNICAL &amp; KEY ACCOUNT</span>
+  </div>
+
+  <div class="level-card reveal d1">
+    <div class="level-side current">
+      <div class="level-k">当前 / 2026</div>
+      <div class="level-badge">L2+<small>真空设备销售工程师</small></div>
+      <div class="level-role">能独立做单、会看技术资料，但还不是技术型大客户销售</div>
+      <p>11 份合同、USD 18,368.75；8 类单据 + 237 份图纸翻译；能独立完成报价—PI—合同—回款，能读图、做产品选型与图纸标注。<br><b>待补：新客首单未形成；完整技术方案 / 投标案例未沉淀；大项目、毛利与团队损益缺少证据。</b></p>
+    </div>
+    <div class="level-arrow"><span>→</span>下一阶段</div>
+    <div class="level-side target">
+      <div class="level-k">下一阶段 / 2027</div>
+      <div class="level-badge">L3<small>高级销售工程师 / 大客户</small></div>
+      <div class="level-role">从“会做单”到“能做方案、能带大客户”</div>
+      <p><b>必须具备：</b>工况诊断与选型 → 技术交流 / 方案呈现 → 项目全流程（报价 / 投标 / 合同 / 交付 / 回款）→ 大客户 / 设计院 / OEM 渠道 → 毛利 / 回款经营 → 带教与 SOP。<br><b>结果：</b>3–5 家新客样品/首单；1–2 家复购/转介绍；Top1 ≤50%；20 家重点客户；2–3 份完整技术方案。</p>
+    </div>
+  </div>
+
+  <div class="level-proof reveal d2">
+    <div class="lp"><div class="lp-k">Technical / 技术方案</div><p>工况诊断 · 选型 · 读图 · 技术交流；产出 <b>2–3 份完整方案</b>，从“报价”走到“为什么选我们”。</p></div>
+    <div class="lp"><div class="lp-k">Account / 项目与大客户</div><p>投标准备 · 合同 / 交付 / 回款全流程；<b>20 家重点客户</b>；设计院 / OEM / 渠道；<b>3–5 家</b>新客样品/首单。</p></div>
+    <div class="lp"><div class="lp-k">Business / 经营与复制</div><p><b>Top1 ≤50%</b> · 每单毛利测算 · 月度复盘；带 <b>1 位新人 / 1 套 SOP</b>，让方法可复用。</p></div>
+  </div>
+  <div class="level-foot">市场对标（上海，2026-12 招聘样本）：L2 真空设备销售工程师 9–15K · 13薪；L3 高级销售工程师 / 大客户 20–36 万/年。头衔可以快半步，阶段只能由结果与客户资产证明。</div>
+
+  <article class="card okr-card reveal d2" style="margin-top:22px">
+      <div class="okr-head"><h3>2027 个人成长目标</h3><span>SELF OKR / 自定靶子</span></div>
+      <div class="okr-row"><div class="okr-k">经营力</div><div class="okr-v"><b>每月 5 日前完成一次经营复盘</b>：目标、回款、来源三张表；Q1 把成本 / 毛利读明白。 <em>— 从“会做单”到“会算账”。</em></div></div>
+      <div class="okr-row"><div class="okr-k">获客力</div><div class="okr-v"><b>维护 20 家重点客户清单</b>（存量 + Intlvac + VACNOVA + Top5）；每周至少 1 次有效跟进。 <em>— 从“发得多”到“转得动”。</em></div></div>
+      <div class="okr-row"><div class="okr-k">表达力</div><div class="okr-v"><b>每月 1 次 5 分钟经营简报</b>，用“结论—证据—下一步”说清；把复杂数字讲成能被决策的三句话。</div></div>
+      <div class="okr-row"><div class="okr-k">学习与体能</div><div class="okr-v"><b>每月 1 份产品 / 行业学习卡片；每周 ≥3 次训练</b>。身体是长期主义的底盘，保持精力与专注。</div></div>
+    </article>
+
+  <div class="ask-head reveal">
+    <h3>需要确认的两件事</h3>
+    <span>DECISIONS, NOT REQUESTS</span>
+  </div>
+  <div class="ask-grid reveal d1">
+    <article class="ask">
+      <div class="ask-k">Decision 01 / 目标</div>
+      <h4>确认 2027 USD 目标与假设</h4>
+      <p>沙盘默认基准约 <b>USD 19,715.65（+7.3%）</b>：存量续购 60%、Thomas 复购 20%、新客 8 家 × USD 1,800。<b>请确认目标 / 假设</b>；没有确认前，不把它当承诺。</p>
+    </article>
+    <article class="ask">
+      <div class="ask-k">Decision 02 / 资源</div>
+      <h4>为重点客户计划配资源</h4>
+      <p>需要技术资料、样品 / 运费、客户拜访与转介绍预算的支持上限。先支持 <b>重点客户的 Q1 跟进 / 样品资源与技术资料</b>，按月复盘是否加注或停止。</p>
+    </article>
+  </div>
+  <div class="section-foot" style="margin-top:14px">注：目标沙盘参数是“示例 / 讨论稿”，并非公司预算或已批准的目标；正式承诺需结合成本、毛利、产能与现金流另行确认。</div>
+</section>
+
+<!-- ============ 08 NOTES ============ -->
+<section class="chapter" id="notes">
+  <div class="chapter-head reveal">
+    <div>
+      <p class="eyebrow">08 / Sources &amp; definitions</p>
+      <h2>口径说清楚，<br><em>数字才站得住。</em></h2>
+    </div>
+    <p class="lead">这是一份内部经营复盘，不是审计报告。所有数字都可回到系统截图 / 发信记录 / 企业微信邮件；这份页面不替代财务关账。</p>
+  </div>
+
+  <div class="notes-grid reveal d1">
+    <div>
+      <div class="note-block">
+        <h3>数据边界</h3>
+        <ul>
+          <li><b>主口径：恩特系统最终录入</b>（快照 2026-12-21 11:20）。出口合同 12 条：业务 11 份（10 外贸 + 1 内贸），HGS VIRTUAL TEST CUSTOMER / USD 100 测试单 1 条剔除。</li>
+          <li><b>多币种原币列示：</b>USD 18,368.75、EUR 609、CNY 3,768（外贸 CNY 1,000 + 内贸 CNY 2,768）；未用未经财务确认的汇率折算。</li>
+          <li><b>到账口径：</b>三笔到款 Johnny 616、Mr Lim 1,107、Napak 993（实际到账 USD 2,716）已计入 USD 18,116.75；Napak 货物已发出（负责人确认），不再列逾期风险。</li>
+          <li><b>缺少：</b>成本、毛利、费用、2025 同比、2026 年初目标；无法计算毛利率、利润贡献、目标达成率。2026 合同起于 8/21。</li>
+          <li><b>阿里国际站（已复核）：</b>接待中心全部客户会话 <b>63 位</b>（8/12–12/21，清掉“已下单客户”筛选后逐屏滚到底、OCR 去重；另 1 个官方号）；其中“已下单客户”标签 <b>6 位</b>。平台订单列表：6 笔 / USD 2,795.75 / 5 位买家，与聊天标签有 1 位差异（含 Hadi/Theion、Runnery→Johnny），待核。平台报表“9–11 月店铺询盘人数 7、TM 咨询 82 人次”只是报表字段，<b>不等于全量会话</b>。</li>
+          <li><b>中国制造网（已复核）：</b>TradeMessenger 当前 <b>20 位 TM 会话</b>（你现场核对；含不在 25 位客户管理快照里的 Evelyn、Ayush 等）；客户管理旧快照 25 位（TM12 / 询盘7 / RFQ6）另列。平台在线交易 0；首页 12 月快照 商机10 / TM7 / 询盘5 / 订单0；数据罗盘 403。</li>
+          <li><b>客户来源：</b>详细口径见 03；阿里、MIC、官网、邮件开发四本账不可相加；客户档案来源字段的修正也见 03。</li>
+          <li><b>Intlvac：</b>开发信来源中体量最大的潜在客户（加拿大）；负责人与工程师已通过企业微信 / 邮箱直接往来；早期已发名单含 dino@intlvac.com、sales@intlvac.com 两个邮箱；2026 尚未形成合同。</li>
+          <li><b>开发信：</b>39 个发信记录文件、1,945 行 SENT / 1,889 独立邮箱；12/1 旧统计 938 封 / 811 家 / 7 真实回复（严格 6 家）/ 5 自动回复；12/1 后未全量重扫。AI 会话消耗：4 个开发信/客户开发相关长会话（10/26、11/11、11/19、12/1）合计 2,994,137,461 tokens（含 cache read；input 21.25M + output 5.81M；其余为 cache read），占已记录 19 个会话总 token 3.723B 的 80.4%。</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="src-box">
+        <div class="src-line"><span>恩特 · 出口合同 / 客户档案 / 收款登记 / 应收款</span><span>2026-12-21 11:20</span></div>
+        <div class="src-line"><span>阿里国际站 · 所有订单 / 交易总览 / 店铺分析</span><span>2026-12-21 11:00</span></div>
+        <div class="src-line"><span>中国制造网 · 客户管理 / 收件箱 / 交易</span><span>2026-12-21 11:20</span></div>
+        <div class="src-line"><span>企业微信 · 免提醒邮件(22)</span><span>2026-12-21 12:15</span></div>
+        <div class="src-line"><span>发信记录 · 39 个 xlsx（SENT 行）</span><span>2026-11-17～12-21</span></div>
+        <div class="src-line"><span>早期已发名单 · sent_recipients.json</span><span>Intlvac 2 个邮箱</span></div>
+        <div class="src-line"><span>旧回复统计 · 客户回复统计_2026-12-01.xlsx</span><span>截至 2026-12-01</span></div>
+        <div class="src-line"><span>图纸翻译 · 系统会话记录</span><span>2026-10-26～12-17</span></div>
+      </div>
+      <div class="src-box" style="margin-top:12px;background:var(--ink);color:var(--cream);border-color:transparent">
+        <div style="font-family:var(--mono);font-size:8.5px;letter-spacing:.09em;color:#91a0b0;text-transform:uppercase;margin-bottom:8px">One line to remember</div>
+        <div style="font-family:var(--serif);font-size:22px;line-height:1.45;letter-spacing:-.02em">「2026 的成绩来自邮件开发大单与官网小单，不来自规模；2027 要把它们变成可重复的系统。」</div>
+        <div style="font-family:var(--mono);font-size:8px;color:#8796a7;margin-top:14px;letter-spacing:.05em">YUNMU INTERNATIONAL · INTERNAL · 2026.12.21</div>
+      </div>
+    </div>
+  </div>
+  <div class="section-foot" style="margin-top:28px">版本：交互式 UI v3.1（双通道能力水位：外贸业务员 + 真空设备销售工程师） · 2026-12-21 · 数据快照 16:28（Asia/Shanghai）｜设计：Eddie Li / YUNMU International｜内部使用，请勿外传。</div>
+</section>
+
+</main>
+<footer class="pagefoot">
+  <div class="foot-brand"><i></i><span>YUNMU INTERNATIONAL · 2026 YEAR IN REVIEW</span></div>
+  <div>Made for the people who make the numbers happen. · <a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script>
+/* ============ data ============ */
+const USDCONTRACT = 18368.75;
+const THOMAS = 14264;
+const OTHERUSD = 4104.75;
+const monthlyFull = [
+  {m:'08月', v:737.52, note:'wyi 667.52 + Satoru 70'},
+  {m:'09月', v:282.23, note:'prasad 282.23'},
+  {m:'10月', v:15424.00, note:'Satoru 167 + Napak 993 + Thomas 14,264'},
+  {m:'11月', v:1925.00, note:'Mr Lim 1,137 + Johnny 788'},
+  {m:'12月', v:0, note:'仅测试单 USD100，已剔除'}
+];
+const monthlyNoThomas = [
+  {m:'08月', v:737.52}, {m:'09月', v:282.23}, {m:'10月', v:1160.00}, {m:'11月', v:1925.00}, {m:'12月', v:0}
+];
+const conc = [
+  {name:'Thomas Engstedt', tag:'邮件开发', amt:14264.00},
+  {name:'Mr Lim K S', tag:'确认待发', amt:1137.00},
+  {name:'Napak Phattharasupree', tag:'已发出', amt:993.00},
+  {name:'Johnny', tag:'确认待发', amt:788.00},
+  {name:'wyi sunggil', tag:'复购/反馈', amt:667.52},
+  {name:'prasad MH', tag:'不满意客户', amt:282.23},
+  {name:'Satoru Hashimoto', tag:'二次下单', amt:237.00}
+];
+const contracts = [
+  {date:'2026-12-18', no:'YM31026121801Q', client:'HGS VIRTUAL TEST CUSTOMER 20261217', ccy:'USD', amt:100, deadline:'—', port:'—', status:'录入', scope:'测试（剔除）', note:'HGS 测试单；不纳入业务口径'},
+  {date:'2026-11-26', no:'YM31026112506Q', client:'Johnny', ccy:'USD', amt:788, deadline:'2026-12-20', port:'U.S.A', status:'确认', scope:'外贸', note:'确认待发；已到账 USD616（已计入到账收入）；尾款 172'},
+  {date:'2026-11-13', no:'YM31026110401Q', client:'Mr Lim K S', ccy:'USD', amt:1137, deadline:'2026-12-05', port:'新加坡', status:'确认', scope:'外贸', note:'已到账实际 USD1,107（已计入到账收入）；确认待发'},
+  {date:'2026-11-04', no:'YM31026081901Q', client:'Sagacity General Trading LLC', ccy:'CNY', amt:1000, deadline:'2026-11-09', port:'阿联酋', status:'出运完成', scope:'外贸', note:'尚未见收款登记；T/T'},
+  {date:'2026-10-26', no:'YM3102026101301Q', client:'Theion GmbH', ccy:'EUR', amt:609, deadline:'2026-11-09', port:'德国', status:'出运完成', scope:'外贸', note:'已到账 EUR609'},
+  {date:'2026-10-22', no:'YM31026091701Q', client:'Thomas Engstedt', ccy:'USD', amt:14264, deadline:'2026-11-05', port:'瑞典', status:'出运完成', scope:'外贸', note:'邮件开发；已到账实际 USD14,214，与合同差 50'},
+  {date:'2026-10-21', no:'YM3102026100802Q', client:'Napak Phattharasupree', ccy:'USD', amt:993, deadline:'2026-12-17', port:'泰国', status:'已发出', scope:'外贸', note:'负责人确认货物已发出；到账 USD993 已计入到账收入'},
+  {date:'2026-10-10', no:'YM3102026093004Q', client:'Satoru Hashimoto', ccy:'USD', amt:167, deadline:'2026-10-25', port:'Japan', status:'出运完成', scope:'外贸', note:'已到账；复购买家第2单'},
+  {date:'2026-09-10', no:'YM31026091001Q', client:'丹阳市飞轮气体阀门有限公司', ccy:'CNY', amt:2768, deadline:'2026-09-25', port:'上海', status:'出运完成', scope:'内贸', note:'内贸合同；已收 CNY2,768；不在客户档案'},
+  {date:'2026-09-07', no:'YM3102026090401Q', client:'prasad MH', ccy:'USD', amt:282.23, deadline:'2026-09-11', port:'印度', status:'出运完成', scope:'外贸', note:'已到账；客户标签“产品不满意客户”'},
+  {date:'2026-08-27', no:'YM31026082701Q', client:'Satoru Hashimoto', ccy:'USD', amt:70, deadline:'2026-09-17', port:'Japan', status:'出运完成', scope:'外贸', note:'已到账；复购买家第1单'},
+  {date:'2026-08-21', no:'YM31026082101Q', client:'wyi sunggil', ccy:'USD', amt:667.52, deadline:'2026-09-15', port:'Korea', status:'出运完成', scope:'外贸', note:'已到账；客户标签“正向反馈”'}
+];
+const micClients = [
+  ['Adeyemi Taofiki','TM'],['Alex','TM'],['Steven Neoh','TM'],['Onuma','询盘'],['Julio','TM'],['Abbas Babaei','询盘'],['Muhammad Shandar','TM'],['Saadat Aziz','RFQ'],['Suthep','TM'],['Rob Mackenzie','RFQ'],['Ramesh Babu B','询盘'],['Rodolfo Jauregui','询盘'],['Emad El Menyawy','询盘'],['Ilona Kult','TM'],['Kapustin','RFQ'],['Alexis','TM'],['huihuang','TM'],['John Zupko','TM'],['Kim Kyung-Ho','TM'],['Lim KS','TM'],['Boguslaw Zietek','RFQ'],['Gray Manett','询盘'],['Mohamad Ali Sabra','RFQ'],['Khan Zaheer Uddin','RFQ'],['rajesh kotadiya','询盘']
+];
+const entClients = [
+  ['Johnny','未填来源','确认待发'],['Mr Lim K S','未填来源','MISSING'],['Sagacity General Trading LLC','未填来源','CNY1,000未收'],['Napak Phattharasupree','阿里巴巴','已发出'],['Thomas Engstedt','邮件开发','最大单 USD14,264'],['Theion GmbH','阿里巴巴','EUR609已收'],['halildeniz','阿里巴巴','暂无合同'],['prasad MH','阿里巴巴','产品不满意客户'],['Satoru Hashimoto','阿里巴巴','二次下单'],['wyi sunggil','阿里巴巴','正向反馈']
+];
+
+/* ============ helpers ============ */
+const fmt = (n,d=0)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ============ reveal + progress + nav ============ */
+(function(){
+  const io = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const links = [...document.querySelectorAll('#toc a')];
+  const secs = links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const navIO = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+e.target.id)); } }); }, {rootMargin:'-28% 0px -60% 0px', threshold:0});
+  secs.forEach(s=>navIO.observe(s));
+  const prog = document.getElementById('progress');
+  const update = ()=>{ const h = document.documentElement.scrollHeight - innerHeight; prog.style.width = Math.max(0, Math.min(100, scrollY / Math.max(1,h) * 100)) + '%'; };
+  addEventListener('scroll', update, {passive:true}); update();
+})();
+
+/* ============ count up ============ */
+(function(){
+  const counters = [...document.querySelectorAll('[data-count]')];
+  if(reduce){ counters.forEach(el=>{ const d=+(el.dataset.decimals||0); el.textContent = fmt(+el.dataset.count,d); }); return; }
+  const io = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(!e.isIntersecting) return; const el=e.target; io.unobserve(el); const target=+el.dataset.count, dec=+(el.dataset.decimals||0); const start=performance.now(), dur=1000; const tick=(now)=>{ const p=Math.min(1,(now-start)/dur); const eased=1-Math.pow(1-p,3); el.textContent=fmt(target*eased,dec); if(p<1) requestAnimationFrame(tick); else el.textContent=fmt(target,dec); }; requestAnimationFrame(tick); }); }, {threshold:.45});
+  counters.forEach(el=>io.observe(el));
+})();
+
+/* ============ monthly chart ============ */
+(function(){
+  const wrap = document.getElementById('bars');
+  const note = document.getElementById('chartNote');
+  const btns = [...document.querySelectorAll('[data-include]')];
+  let include = true;
+  function draw(){
+    const data = include ? monthlyFull : monthlyNoThomas;
+    const max = Math.max(...data.map(d=>d.v));
+    wrap.innerHTML = data.map((d,i)=>{
+      const h = max ? Math.max(d.v/max*84, d.v?1.5:0) : 0;
+      const thomasClass = include && d.m==='10月' ? ' is-thomas' : '';
+      return '<div class="bar-col'+thomasClass+'" title="'+d.m+'：USD '+fmt(d.v,2)+(include && d.m==='10月'?'（含 Thomas USD14,264）':'')+'">'+
+        '<div class="bar-val'+(d.v?'':' zero')+'">'+(d.v?'USD '+fmt(d.v,0):'—')+'</div>'+
+        '<div class="bar-fill" style="height:'+h+'%"></div>'+
+        '<div class="bar-month">'+d.m+'</div><div class="bar-sub">'+(include && d.m==='10月'?'含 Thomas':'')+'</div></div>';
+    }).join('');
+    const total = include ? USDCONTRACT : OTHERUSD;
+    note.innerHTML = include
+      ? '含 Thomas：10 月冲至 <b>USD 15,424</b>，占全年 <b>84%</b>；11 月 <b>USD 1,925</b> 是次高。全年 USD 合同 <b>USD 18,368.75</b>。'
+      : '剔除 Thomas 后：全年 USD 合同只剩 <b>USD 4,104.75</b>；10 月回落至 <b>USD 1,160</b>，11 月 <b>USD 1,925</b> 变成最高月份。';
+    btns.forEach(b=>{const on=(b.dataset.include==='1')===include; b.classList.toggle('active',on); b.setAttribute('aria-pressed',String(on));});
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>{ include=b.dataset.include==='1'; draw(); }));
+  draw();
+})();
+
+/* ============ concentration ============ */
+(function(){
+  const list = document.getElementById('concList');
+  list.innerHTML = conc.map((c,i)=>{
+    const pct = c.amt / USDCONTRACT * 100;
+    const pct1 = (Math.floor(pct*10)/10).toFixed(1);
+    return '<div class="conc-row'+(i===0?' top':'')+'" title="'+c.name+' · '+c.tag+'"><div class="conc-name">'+c.name+'</div><div class="conc-track"><div class="conc-fill" style="width:'+Math.max(pct,1.3)+'%"></div></div><div class="conc-amt">$'+fmt(c.amt,0)+' · '+pct1+'%</div></div>';
+  }).join('');
+})();
+
+/* ============ contracts table ============ */
+(function(){
+  const box = document.getElementById('contractsTable');
+  const rows = [...contracts.slice(1), contracts[0]].map(c=>{
+    const test = c.scope==='测试（剔除）';
+    const fill = test?' class="test"':'';
+    return '<tr'+fill+'><td>'+c.date+'</td><td><b>'+c.client+'</b><br><span style="font-family:var(--mono);font-size:8px;color:var(--faint)">'+c.no+'</span></td><td>'+c.port+'</td><td>'+c.ccy+'</td><td class="num">'+fmt(c.amt,2)+'</td><td>'+c.deadline+'</td><td class="st">'+c.status+'</td><td>'+c.scope+'</td><td style="font-size:10px;color:var(--muted)">'+c.note+'</td></tr>';
+  }).join('');
+  box.innerHTML = '<table class="data"><thead><tr><th>签约</th><th>客户 / 合同号</th><th>目的港</th><th>币种</th><th style="text-align:right">金额</th><th>装运期限</th><th>状态</th><th>口径</th><th>备注</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<div class="section-foot">全部 12 条=业务 11 份（10 外贸 + 1 内贸）+ HGS 测试 1 条（USD100，剔除）。状态按 2026-12-21 口径：Napak 已由负责人确认发出；Johnny、Mr Lim 仍为确认待发；Sagacity 为 CNY1,000 待收。</div>';
+})();
+
+/* ============ customer chips + spark ============ */
+(function(){
+  const spark = document.getElementById('micSpark');
+  const vals=[1,1,4,9,8,2];
+  spark.innerHTML = vals.map((v,i)=>'<i style="height:'+(v/9*100)+'%" class="'+(v===9?'peak':'')+'"></i>').join('');
+  document.getElementById('micChips').innerHTML = micClients.map(([n,s])=>'<span class="cl-chip">'+n+'<small>'+s+'</small></span>').join('');
+  document.getElementById('entChips').innerHTML = entClients.map(([n,s,t])=>'<span class="cl-chip">'+n+'<small>'+s+(t==='MISSING'?' · 数据空缺':' · '+t)+'</small></span>').join('');
+})();
+
+/* ============ 2027 simulator ============ */
+(function(){
+  const ids={retention:'retention',thomas:'thomasP',newC:'newC',avgFirst:'avgFirst'};
+  const el = id=>document.getElementById(id);
+  const pct = v=>Math.round(v)+'%';
+  const presets = {low:{retention:50,thomasP:0,newC:6,avgFirst:1800},base:{retention:60,thomasP:20,newC:8,avgFirst:1800},high:{retention:80,thomasP:50,newC:12,avgFirst:2000}};
+  function paintRange(input){ const p=(input.value-input.min)/(input.max-input.min)*100; input.style.setProperty('--fill',p+'%'); }
+  function update(){
+    const r=+el('retention').value, t=+el('thomasP').value, n=+el('newC').value, a=+el('avgFirst').value;
+    const A=OTHERUSD*r/100, B=THOMAS*t/100, C=n*a, total=A+B+C;
+    el('retentionOut').textContent=pct(r); el('thomasOut').textContent=pct(t); el('newCOut').textContent=n+' 家'; el('avgFirstOut').textContent='USD '+fmt(a,0);
+    el('planTotal').textContent=fmt(total,2);
+    const growth=(total/USDCONTRACT-1)*100;
+    const g=el('planGrowth'); g.textContent=(growth>=0?'+':'')+growth.toFixed(1)+'%'; g.className='big '+(growth>=0?'up':'down');
+    el('segA').style.width=(A/total*100||0)+'%'; el('segB').style.width=(B/total*100||0)+'%'; el('segC').style.width=(C/total*100||0)+'%';
+    el('legA').textContent=fmt(A,2); el('legB').textContent=fmt(B,2); el('legC').textContent=fmt(C,0);
+    Object.values(ids).forEach(id=>paintRange(el(id)));
+    document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active', b.dataset.preset===activePreset));
+  }
+  let activePreset='base';
+  Object.keys(presets).forEach(k=>{ const b=document.querySelector('.preset[data-preset="'+k+'"]'); b.addEventListener('click',()=>{ activePreset=k; Object.entries(presets[k]).forEach(([id,v])=>{ el(id).value=v; }); update(); }); });
+  ['retention','thomasP','newC','avgFirst'].forEach(id=>el(id).addEventListener('input',()=>{ activePreset=''; update(); }));
+  update();
+})();
+
+/* ============ print: open all details ============ */
+window.addEventListener('beforeprint', ()=>{ document.querySelectorAll('details').forEach(d=>d.open=true); });
+</script>
+</body>
+</html>
